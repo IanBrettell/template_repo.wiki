@@ -1,1 +1,1 @@
-Welcome to the template_repo wiki!
+Welcome to the mikk_behaviour wiki!

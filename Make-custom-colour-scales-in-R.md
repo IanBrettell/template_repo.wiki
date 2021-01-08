@@ -1,0 +1,30 @@
+### Create vector of colours
+
+```
+electro_angler = c("#7400b8", "#6930c3", "#5e60ce", "#5390d9", "#4ea8de", "#48bfe3", "#56cfe1", "#64dfdf", "#72efdd", "#80ffdb")
+```
+
+### Use vector to make palette
+
+```
+new_pal = grDevices::colorRampPalette(electro_angler_pal)
+scales::show_col(new_pal(20))
+```
+
+### Use in a continous scale
+
+```
+scale_colour_gradientn(colours = new_pal(100))
+```
+
+### Some test palettes
+
+```
+warm_autumn = c("#03071e", "#370617", "#6a040f", "#9d0208", "#d00000", "#dc2f02", "#e85d04", "#f48c06", "#faa307", "#ffba08")
+
+saturation_rainbow = c("#f77cb5", "#f33a56", "#f6673a", "#f3b61f", "#49a379", "#55b6b0", "#631e68")
+
+riviera = c("#05668d", "#028090", "#00a896", "#02c39a", "#f0f3bd")
+
+pastels = c("#ffadad", "#ffd6a5", "#fdffb6", "#caffbf", "#9bf6ff", "#a0c4ff", "#bdb2ff", "#ffc6ff", "#fffffc")
+```
