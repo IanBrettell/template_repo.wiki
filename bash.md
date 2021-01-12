@@ -5,13 +5,13 @@
 `alias int='bsub -M 20000 -Is bash'`
 
 ## Better version: e.g. `int 30 4`
-```
+```bash
 int() {
   bsub -M $(($1 * 1024)) -n "$2" -XF -Is "$SHELL"
 }
 ```
 
-```
+```bash
 mkcd () {
   mkdir "$1"
   cd "$1"
@@ -19,6 +19,25 @@ mkcd () {
 ```
 ## For setting the date on outputs:
 
-```
+```bash
 date_today=$(date +'%Y%m%d')
+```
+
+# Check whether file or directory exists
+
+## File 
+
+```bash
+if [[ -f <file> ]]
+then
+    echo "<file> exists on your filesystem."
+fi
+```
+
+## Directory
+```bash
+if [[ -d "$DIRECTORY" ]]
+then
+    echo "$DIRECTORY exists on your filesystem."
+fi
 ```
