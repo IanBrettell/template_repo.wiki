@@ -41,3 +41,8 @@ then
     echo "$DIRECTORY exists on your filesystem."
 fi
 ```
+
+# Make directory if it doesn't exist
+```bash
+mkdir -p foo
+```
