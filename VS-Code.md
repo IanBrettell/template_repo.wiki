@@ -1,5 +1,5 @@
 # Activate `conda` env on opening terminal
-1. Create an init script in the workspace, e.g. `_init.sh` with the follwing lines:
+1. Create an init script in the workspace, e.g. `init.sh` with the follwing lines:
 ```bash
 #!/bin/bash
 source ~/.bashrc
@@ -8,5 +8,5 @@ conda activate <env_name>
 ```
 2. Include the following line under `settings` in the `<workspace>.code-workspace` file:
 ```json
-"terminal.integrated.shellArgs.linux": ["--init-file", "_init.sh"]
+"terminal.integrated.shellArgs.linux": ["--init-file", "init.sh"]
 ```
