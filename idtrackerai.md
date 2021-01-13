@@ -8,3 +8,11 @@ pip install idtrackerai[gui]
 install libxcb-xinerama0
 idtrackerai
 ```
+
+# Change default settings
+Save in file named `local_settings.py` in same folder as where you run `idtrackerai`:
+```bash
+NUMBER_OF_ANIMALS_DEFAULT = 2
+MIN_THRESHOLD_DEFAULT, MAX_THRESHOLD_DEFAULT = 0, 170
+MIN_AREA_DEFAULT, MAX_AREA_DEFAULT = 80, 300
+```
