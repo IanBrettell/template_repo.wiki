@@ -8,6 +8,29 @@ pip install idtrackerai[gui]
 install libxcb-xinerama0
 idtrackerai
 ```
+# Install on Google Colab
+```bash
+# Mount drive
+from google.colab import drive
+drive.mount('/gdrive')
+%cd /gdrive/MyDrive/pilot_paper/idtrackerai
+# Install idtrackerai
+pip install imgaug==0.2.7
+pip install idtrackerai[gpu]
+# Run in terminal mode
+sample=20190611_1658_icab_ho5_R_q1_novel_object
+input_video=$(echo videos/$sample'.mp4')
+
+idtrackerai terminal_mode \
+  --_video $input_video \
+  --_bgsub 'True' \
+  --_intensity [0,190] \
+  --_area [80,300] \
+  --_range [0,18395] \
+  --_nblobs 2 \
+  --_session $sample \
+  --exec track_video
+```
 
 # Change default settings
 Save in file named `local_settings.py` in same folder as where you run `idtrackerai`:
