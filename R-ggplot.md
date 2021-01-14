@@ -39,3 +39,14 @@ fill_pal = c("Educational attainment" = "#00afbb",
              "IBD" = "#360568",
              "Pigmentation" = "#fc4e07")
 ```
+
+## Save plot
+
+```r
+ggsave(here("plots", "20210114_global_maf_distributions.svg"),
+       device = "svg",
+       units = "cm",
+       dpi = 400,
+       height = 12,
+       width = 19.5)
+```
