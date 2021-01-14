@@ -1,3 +1,5 @@
+## Custom colour palettes
+
 ### Create vector of colours
 
 ```
