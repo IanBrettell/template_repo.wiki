@@ -1,4 +1,4 @@
-# Yaml config
+# Yaml config
 
 ## HTML with bells and whistles
 ```yaml
