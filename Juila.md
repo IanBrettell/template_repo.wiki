@@ -27,5 +27,5 @@ instantiate
 
 # start notebook
 using IJulia
-notebook()
+notebook(dir="<path/to/repo>")
 ```
