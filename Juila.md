@@ -29,3 +29,17 @@ instantiate
 using IJulia
 notebook(dir="<path/to/repo>")
 ```
+
+Might need to set the jupyter environment variable in julia:
+(Guidance here: <https://stackoverflow.com/questions/33024383/r-and-julia-kernels-not-available-in-jupyter-notebook>)
+
+Get jupyter path in terminal
+```bash
+where jupyter
+```
+Add in julia
+```julia
+ENV["JUPYTER"]="<path_to_jupyter>"
+Pkg.add("IJulia")
+Pkg.build("IJulia")
+```
