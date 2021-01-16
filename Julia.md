@@ -1,4 +1,4 @@
-# Set up project
+## Set up project
 1. Navigate to repo and start julia
 ```bash
 cd <repo>
