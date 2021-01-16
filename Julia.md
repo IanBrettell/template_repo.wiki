@@ -43,3 +43,11 @@ ENV["JUPYTER"]="<path_to_jupyter>"
 Pkg.add("IJulia")
 Pkg.build("IJulia")
 ```
+
+## Convert notebook to other formats
+```bash
+# to markdown
+jupyter nbconvert --to markdown <path/to/notebook>
+# to script
+jupyter nbconvert --to script <path/to/notebook>
+```
