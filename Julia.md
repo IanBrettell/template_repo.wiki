@@ -1,12 +1,12 @@
+# Setup
 ## Set up project
 1. Navigate to repo and start julia
 ```bash
 cd <repo>
 julia
 ```
-2. Enter package mode and activate environment
+2. Enter package mode by pressing `]`, and activate environment
 ```julia
-]
 activate .
 ```
 3. Add packages
@@ -28,6 +28,10 @@ instantiate
 # start notebook
 using IJulia
 notebook(dir="<path/to/repo>")
+
+# start Pluto
+using Pluto
+Pluto.run()
 ```
 
 Might need to set the jupyter environment variable in julia:
@@ -50,4 +54,20 @@ Pkg.build("IJulia")
 jupyter nbconvert --to markdown <path/to/notebook>
 # to script
 jupyter nbconvert --to script <path/to/notebook>
+```
+
+# Pluto
+
+## Add slider with default and showing value
+```julia
+@bind arr_length Slider(2:1000; default = 50, show_value = true)
+```
+
+# Data wrangling
+
+## Sequences
+
+### Create sequence of specific length
+```julia
+p_grid = range(0, stop = 1, length = arr_length) |> collect
 ```
