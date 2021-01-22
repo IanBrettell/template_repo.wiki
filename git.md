@@ -18,6 +18,11 @@ Then to run:
 git commitall "message goes here"
 ```
 
+## Get all config settings
+```bash
+git config --list
+```
+
 ## Undo commits
 
 ```bash
