@@ -28,10 +28,6 @@ instantiate
 # start notebook
 using IJulia
 notebook(dir="<path/to/repo>")
-
-# start Pluto
-using Pluto
-Pluto.run()
 ```
 
 Might need to set the jupyter environment variable in julia:
@@ -57,6 +53,14 @@ jupyter nbconvert --to script <path/to/notebook>
 ```
 
 # Pluto
+
+## Start Pluto
+```julia
+# Navigate to working directory
+cd("<working_directory>")
+using Pluto
+Pluto.run()
+```
 
 ## Add slider with default and showing value
 ```julia
