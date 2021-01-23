@@ -69,9 +69,13 @@ Pluto.run()
 
 # Data wrangling
 
-## Sequences
+## Arrays
 
 ### Create sequence of specific length
 ```julia
 p_grid = range(0, stop = 1, length = arr_length) |> collect
+```
+### Run if-else statement over array
+```julia
+map(x -> x < 0.5 ? 0 : 1, p_grid)
 ```
