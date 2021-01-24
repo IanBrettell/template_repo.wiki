@@ -69,6 +69,8 @@ Pluto.run()
 
 # Data wrangling
 
+See notebooks in <https://github.com/brettellebi/statistical_rethinking>
+
 ## Arrays
 
 ### Create sequence of specific length
@@ -78,6 +80,7 @@ p_grid = range(0, stop = 1, length = arr_length) |> collect
 ### Run if-else statement over array
 ```julia
 map(x -> x < 0.5 ? 0 : 1, p_grid)
+
 # Alternative, less elegant
 s = [if i < 0.5 0 else 1 end for i in p_grid]
 ```
