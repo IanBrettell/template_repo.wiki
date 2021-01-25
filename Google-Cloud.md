@@ -29,3 +29,49 @@ bucket_name = 'medaka-video-store'
 !gsutil -m cp -r <target_dir> gs://{bucket_name}/
 ```
 
+## Interact with GCS via Cloud Shell
+
+```bash
+# The link to the bucket can be found under the bucket's 'Configuration' tab
+gsutil ls gs://medaka-video-store/videos
+```
+
+## Run process with Kubernetes
+
+### Get code
+
+```bash
+git clone \
+    https://github.com/GoogleCloudPlatform/kubernetes-engine-samples
+
+cd \
+    kubernetes-engine-samples/hello-app
+```
+
+### Set up gcloud and kubectl credentials
+```bash
+gcloud container clusters \
+    get-credentials [cluster-name] \
+    --zone [cluster-zone]
+# Replace [cluster-name] and [cluster-zone] with the name and zone of the instance.
+```
+
+### Build and push the container
+Build
+```bash
+docker build -t \
+    gcr.io/medaka-cloud-pilot/hello-app:v1 \
+    $PWD
+```
+Push
+```bash
+gcloud docker -- push \
+    gcr.io/medaka-cloud-pilot/hello-app:v1
+```
+
+### Run the application
+```bash
+kubectl create deployment \
+    hello-app \
+    --image=gcr.io/medaka-cloud-pilot/hello-app:v1
+```
