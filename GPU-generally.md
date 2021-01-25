@@ -10,6 +10,11 @@ nvidia-smi --query-gpu=gpu_name,driver_version,memory.total --format=csv
 cat /etc/os-release
 ```
 
+## Get OS architecture (AMD or ARM etc)
+```bash
+uname -m
+```
+
 ## Get CUDA version
 
 ```bash
