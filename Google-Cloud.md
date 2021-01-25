@@ -36,7 +36,7 @@ bucket_name = 'medaka-video-store'
 gsutil ls gs://medaka-video-store/videos
 ```
 
-## Run process with Kubernetes
+## Run process with Kubernetes
 
 ### Get code
 
