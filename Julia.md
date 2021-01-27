@@ -90,6 +90,8 @@ test = []
 for (i, x) in enumerate(traits)
    push!(test, x)
 end
+```
+
 ## Data frames
 
 ### Read in CSV
