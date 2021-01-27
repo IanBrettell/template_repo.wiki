@@ -103,9 +103,13 @@ test_str = join(["Height", traits[1]], "_")
 ```julia
 df = DataFrame(CSV.File(data_path))
 ```
+### Get size (dimensions) of DF
+```julia
+size(df)
+```
 ### Get column names
 ```julia
-names(data)
+names(df)
 ```
 
 ### Filter rows by matching value
