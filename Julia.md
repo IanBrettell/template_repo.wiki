@@ -141,3 +141,9 @@ end
 
 new_df = DataFrame(output)
 ```
+Or another way (from here: <https://stackoverflow.com/questions/33989884/convert-dict-to-dataframe-in-julia>):
+```julia
+# make dictionary names symbols
+x = Dict{Symbol,Array{Integer,1}}(:A => [1,2,3], :B => [4,5,6])
+df = DataFrame(;x...)
+```
