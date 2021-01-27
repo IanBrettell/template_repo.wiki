@@ -84,3 +84,10 @@ map(x -> x < 0.5 ? 0 : 1, p_grid)
 # Alternative, less elegant
 s = [if i < 0.5 0 else 1 end for i in p_grid]
 ```
+
+## Data frames
+
+### Read in CSV
+```julia
+df = DataFrame(CSV.File(data_path))
+```
