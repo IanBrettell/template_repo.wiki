@@ -111,8 +111,33 @@ size(df)
 ```julia
 names(df)
 ```
-
+### Reorder columns
+```julia
+df[!, indexin(names(df), order)]
+```
 ### Filter rows by matching value
 ```julia
 filter(row -> row.phenotype in ["Educational attainment"], df)
+```
+### Create data frame via dictionary in loop
+```julia
+begin
+traits = unique(df[!, "phenotype"])
+	output = Dict(trait => [] for trait in traits)
+
+	for (i, trait_a) in enumerate(traits)
+		# filter for `trait_a`
+		df_a = filter(row -> row.phenotype in [trait_a], df)
+		for (j, trait_b) in enumerate(traits)
+			# Filter for `trait_b`
+			df_b = filter(row -> row.phenotype in [trait_b], df)
+			# Run KS Test
+			p_out = pvalue(ApproximateTwoSampleKSTest(df_a[!, "Fst"], df_b[!, "Fst"]))
+			# Append to array
+			push!(output[trait_a], p_out)
+		end	
+	end	
+end
+
+new_df = DataFrame(output)
 ```
