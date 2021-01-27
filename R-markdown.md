@@ -17,3 +17,10 @@ output: html_notebook
 editor_options: 
   chunk_output_type: inline
 ```
+
+# Chunk options
+## Show two figures side by side
+```
+{r, fig.show="hold", out.width='50%', fig.cap = "SNPs per Mb vs proportion of chr covered by exons"}
+# Then generate two plots inside chunk
+```
