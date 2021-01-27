@@ -98,3 +98,7 @@ end
 ```julia
 df = DataFrame(CSV.File(data_path))
 ```
+### Filter rows by matching value
+```julia
+filter(row -> row.phenotype in ["Educational attainment"], df)
+```
