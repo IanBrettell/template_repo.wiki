@@ -91,6 +91,11 @@ for (i, x) in enumerate(traits)
    push!(test, x)
 end
 ```
+## Strings
+### Concatenate strings with separator
+```julia
+test_str = join(["Height", traits[1]], "_")
+```
 
 ## Data frames
 
