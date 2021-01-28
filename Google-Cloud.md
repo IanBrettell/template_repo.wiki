@@ -38,7 +38,13 @@ gsutil ls gs://medaka-video-store/videos
 
 ## Run process with Kubernetes
 
-### Get instances
+### Get basic information
+
+#### Project info
+```bash
+gcloud compute project-info
+```
+#### Instances
 ```bash
 gcloud compute instances list
 ```
