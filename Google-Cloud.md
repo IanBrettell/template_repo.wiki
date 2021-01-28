@@ -51,7 +51,7 @@ gcloud compute instances list
 
 ### Download data from GCS
 ```bash
-gsutil cp -r gs://<storage_name>/<path> <destination>
+gsutil -m cp -r gs://<storage_name>/<path> <destination>
 ```
 
 ### Get code
