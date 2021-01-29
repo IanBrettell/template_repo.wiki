@@ -50,3 +50,7 @@ ggsave(here("plots", "20210114_global_maf_distributions.svg"),
        height = 12,
        width = 19.5)
 ```
+
+## Arrange in grid
+
+See here: <https://www.r-bloggers.com/2017/07/ggplot2-easy-way-to-mix-multiple-graphs-on-the-same-page/>
