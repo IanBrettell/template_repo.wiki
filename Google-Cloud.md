@@ -91,8 +91,15 @@ kubectl create deployment \
     hello-app \
     --image=gcr.io/medaka-cloud-pilot/hello-app:v1
 ```
+### List running containers
+```bash
+# Currently running
+docker ps 
+# Previously run
+docker ps -a
+```
 
-### Run the container without closing
+### Interactive session inside container
 ```bash
 # start running
 docker run -td eu.gcr.io/medaka-cloud-pilot/idtrackerai:v1
