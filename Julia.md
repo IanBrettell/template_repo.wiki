@@ -107,6 +107,11 @@ df = DataFrame(CSV.File(data_path))
 ```julia
 size(df)
 ```
+### Print head or tail
+```julia
+first(df, 6)
+last(df, 6)
+```
 ### Get column names
 ```julia
 names(df)
