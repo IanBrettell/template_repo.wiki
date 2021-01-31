@@ -102,7 +102,7 @@ docker ps -a
 ### Interactive session inside container
 ```bash
 # start running
-docker run -td eu.gcr.io/medaka-cloud-pilot/idtrackerai:v1
+docker run -td --runtime=nvidia eu.gcr.io/medaka-cloud-pilot/idtrackerai:v1
 # run `docker ps` to get CONTAINER ID
 docker exec -it <container_id> bash
 ```
