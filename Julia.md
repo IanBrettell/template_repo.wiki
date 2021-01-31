@@ -116,6 +116,15 @@ last(df, 6)
 ```julia
 names(df)
 ```
+### Extract column
+#### As data frame
+```julia
+df[!, [:labelimageId]]
+```
+#### As array
+```julia
+df[!, "labelimageId"]
+```
 ### Reorder columns
 ```julia
 df[!, indexin(names(df), order)]
