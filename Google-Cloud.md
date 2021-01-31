@@ -91,3 +91,11 @@ kubectl create deployment \
     hello-app \
     --image=gcr.io/medaka-cloud-pilot/hello-app:v1
 ```
+
+### Run the container without closing
+```bash
+# start running
+docker run -td eu.gcr.io/medaka-cloud-pilot/idtrackerai:v1
+# run `docker ps` to get CONTAINER ID
+docker exec -it <container_id> bash
+```
