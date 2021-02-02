@@ -84,6 +84,8 @@ Push
 gcloud docker -- push \
     gcr.io/medaka-cloud-pilot/hello-app:v1
 ```
+Check
+<http://eu.gcr.io/medaka-cloud-pilot>
 
 ### Run the application
 ```bash
