@@ -1,6 +1,6 @@
 # Training
 
-ResOps training course by David Yuan: <bit.ly/resops-2020>
+ResOps training course by David Yuan: [bit.ly/resops-2020](bit.ly/resops-2020)
 
 ## Copy data from Google Drive to Google Cloud Storage
 
