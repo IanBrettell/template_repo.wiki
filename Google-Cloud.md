@@ -74,12 +74,12 @@ Build
 ```bash
 docker build -t \
     gcr.io/medaka-cloud-pilot/hello-app:v1 \
-    $PWD
+    pilot_paper/envs/google_cloud
 ```
 Push
 ```bash
 gcloud docker -- push \
-    gcr.io/medaka-cloud-pilot/hello-app:v1
+    gcr.io/medaka-cloud-pilot/idtrackerai:v1
 ```
 
 Check
@@ -90,7 +90,7 @@ Check
 ```bash
 kubectl create deployment \
     hello-app \
-    --image=gcr.io/medaka-cloud-pilot/hello-app:v1
+    --image=gcr.io/medaka-cloud-pilot/idtrackerai:v1
 ```
 
 ### List running containers
