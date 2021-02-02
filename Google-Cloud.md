@@ -36,6 +36,17 @@ bucket_name = 'medaka-video-store'
 gsutil ls gs://medaka-video-store/videos
 ```
 
+# Steps to run jobs on Google Cloud
+
+1. Create project.
+2. Set up up data store.
+2. Enter PowerShell.
+3. Build and push Docker container.
+4. Create VM instance.
+2. SSH into VM instance.
+3. Set up `gcloud` on VM instance.
+4. Run docker image on VM instance.
+
 ## Run process with Kubernetes
 
 ### Get basic information
@@ -73,13 +84,13 @@ gcloud container clusters \
 Build
 ```bash
 docker build -t \
-    gcr.io/medaka-cloud-pilot/hello-app:v1 \
+    eu.gcr.io/medaka-cloud-pilot/hello-app:v1 \
     pilot_paper/envs/google_cloud
 ```
 Push
 ```bash
 gcloud docker -- push \
-    gcr.io/medaka-cloud-pilot/idtrackerai:v1
+    eu.gcr.io/medaka-cloud-pilot/idtrackerai:v1
 ```
 
 Check
@@ -104,6 +115,7 @@ docker ps -a
 ### Interactive session inside container
 ```bash
 # start running
+## `-d` lets it run in the background
 docker run -td --runtime=nvidia eu.gcr.io/medaka-cloud-pilot/idtrackerai:v1
 # run `docker ps` to get CONTAINER ID
 docker exec -it <container_id> bash
