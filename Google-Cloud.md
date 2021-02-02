@@ -1,3 +1,7 @@
+# Training
+
+ResOps training course by David Yuan: <bit.ly/resops-2020>
+
 ## Copy data from Google Drive to Google Cloud Storage
 
 In Google Colab notebook:
@@ -39,15 +43,58 @@ gsutil ls gs://medaka-video-store/videos
 # Steps to run jobs on Google Cloud
 
 1. Create project.
-2. Set up up data store.
-2. Enter PowerShell.
-3. Build and push Docker container.
-4. Create VM instance.
-2. SSH into VM instance.
-3. Set up `gcloud` on VM instance.
-4. Run docker image on VM instance.
+1. Set up up data store.
+1. Enter PowerShell.
+1. Build and push Docker container.
+1. Create VM instance.
+1. SSH into VM instance.
+1. Set up `gcloud` on VM instance.
+1. Run docker image on VM instance.
 
-## Run process with Kubernetes
+# Run process on cluster with Kubernetes
+
+A cluster consists of at least one cluster master machine and multiple worker machines called nodes. Nodes are Compute Engine virtual machine (VM) instances that run the Kubernetes processes necessary to make them part of the cluster.
+
+## Create cluster
+
+### Set compute zone
+```bash
+gcloud config set compute/zone us-central1-a
+```
+
+### Create cluster
+```bash
+gcloud container clusters create [CLUSTER-NAME]
+```
+
+### Authenticate cluster
+```bash
+gcloud container clusters get-credentials [CLUSTER-NAME]
+```
+
+### Deploy
+
+```bash
+kubectl create deployment hello-server \
+  --image=gcr.io/google-samples/hello-app:1.0
+```
+
+### Create Kubernetes service
+
+Kubernetes Service is a Kubernetes resource that lets you expose your application to external traffic.
+```bash
+kubectl expose deployment hello-server --type=LoadBalancer --port 8080
+```
+Where:
+* `--port` specifies the port that the container exposes.
+* `type="LoadBalancer"` creates a Compute Engine load balancer for your container.
+
+
+### Delete the cluster
+
+```bash
+gcloud container clusters delete [CLUSTER-NAME]
+```
 
 ### Get basic information
 
@@ -104,7 +151,8 @@ kubectl create deployment \
     --image=gcr.io/medaka-cloud-pilot/idtrackerai:v1
 ```
 
-### List running containers
+### List running containers
+
 ```bash
 # Currently running
 docker ps 
