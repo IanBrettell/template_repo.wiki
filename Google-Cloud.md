@@ -58,10 +58,7 @@ gsutil -m cp -r gs://<storage_name>/<path> <destination>
 
 ```bash
 git clone \
-    https://github.com/GoogleCloudPlatform/kubernetes-engine-samples
-
-cd \
-    kubernetes-engine-samples/hello-app
+    https://github.com/brettellebi/pilot_paper.git
 ```
 
 ### Set up gcloud and kubectl credentials
@@ -84,7 +81,9 @@ Push
 gcloud docker -- push \
     gcr.io/medaka-cloud-pilot/hello-app:v1
 ```
+
 Check
+
 <http://eu.gcr.io/medaka-cloud-pilot>
 
 ### Run the application
@@ -93,6 +92,7 @@ kubectl create deployment \
     hello-app \
     --image=gcr.io/medaka-cloud-pilot/hello-app:v1
 ```
+
 ### List running containers
 ```bash
 # Currently running
