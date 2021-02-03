@@ -28,3 +28,6 @@ git config --list
 ```bash
 git rebase -i HEAD~4
 ```
+
+## Undo committing large file that can't be pushed
+Answer here: [https://stackoverflow.com/a/43640996](https://stackoverflow.com/a/43640996)
