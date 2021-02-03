@@ -162,7 +162,7 @@ x = Dict{Symbol,Array{Integer,1}}(:A => [1,2,3], :B => [4,5,6])
 df = DataFrame(;x...)
 ```
 
-# Plotting
+# Plotting
 
 ## Distributions
 ```julia
