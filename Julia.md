@@ -161,3 +161,18 @@ Or another way (from here: <https://stackoverflow.com/questions/33989884/convert
 x = Dict{Symbol,Array{Integer,1}}(:A => [1,2,3], :B => [4,5,6])
 df = DataFrame(;x...)
 ```
+
+# Plotting
+
+## Distributions
+```julia
+Plots.plot(Normal(0, 1))
+```
+
+## Functions
+
+Handy guide here: [http://mth229.github.io/graphing.html](http://mth229.github.io/graphing.html)
+```julia
+# plot(function_object, from, to) or plot(f, a, b)
+plot(sin, 0, 2pi)
+```
