@@ -1,3 +1,15 @@
+## Get auth key to remote build
+```bash
+singularity remote login
+```
+
+## Remote build
+```bash
+singularity build \
+  --remote ../sing_conts/sviper.sif \
+  envs/sviper/20210204_sviper.def
+```
+
 ## Template `.def` file
 
 ```sing
