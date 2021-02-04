@@ -1,0 +1,66 @@
+## Template `.def` file
+
+```
+Bootstrap: docker
+From: nvidia/cuda:10.0-runtime-ubuntu18.04
+
+%environment
+    export LC_ALL="en_US.UTF-8"
+    export LC_CTYPE="en_US.UTF-8"
+    export PATH="/opt/conda/bin:$PATH"
+    export PATH="/opt/conda/envs/idtrackerai/bin:$PATH"
+
+%post
+    apt-get update && apt-get -y upgrade
+    apt-get -y install \
+      build-essential \
+      wget \
+      bzip2 \
+      ca-certificates \
+      libglib2.0-0 \
+      libxext6 \
+      libsm6 \
+      libxrender1 \
+      git \
+      locales \
+      curl
+    rm -rf /var/lib/apt/lists/*
+    apt-get clean
+
+    # Set locale
+
+    locale-gen en_US.UTF-8
+
+    # Install libnvidia-container
+
+    DIST=$(. /etc/os-release; echo $ID$VERSION_ID)
+    curl -s -L https://nvidia.github.io/libnvidia-container/gpgkey | \
+      apt-key add -
+    curl -s -L https://nvidia.github.io/libnvidia-container/$DIST/libnvidia-container.list | \
+      tee /etc/apt/sources.list.d/libnvidia-container.list
+    apt-get update
+
+    apt-get -y install libnvidia-container1 \
+      libnvidia-container-tools
+
+    # Install Miniconda
+
+    wget -c https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
+    /bin/bash Miniconda3-latest-Linux-x86_64.sh -bfp /opt/conda
+    export PATH="/opt/conda/bin:$PATH"
+    # Conda configuration of channels from .condarc file
+    conda config --file /.condarc --add channels defaults
+    conda config --file /.condarc --add channels conda-forge
+    conda update conda
+
+    # Activate env and install dependencies
+
+    . /opt/conda/etc/profile.d/conda.sh
+    conda create -n idtrackerai python=3.6
+    conda activate idtrackerai
+    pip install idtrackerai==3.0.24
+    conda install tensorflow-gpu=1.13
+
+    echo ". /opt/conda/etc/profile.d/conda.sh" >> $SINGULARITY_ENVIRONMENT
+    echo ". activate idtrackerai" >> $SINGULARITY_ENVIRONMENT
+```
