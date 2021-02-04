@@ -1,6 +1,6 @@
 ## Template `.def` file
 
-```
+```sing
 Bootstrap: docker
 From: nvidia/cuda:10.0-runtime-ubuntu18.04
 
