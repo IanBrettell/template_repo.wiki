@@ -10,9 +10,24 @@ singularity build \
   envs/sviper/20210204_sviper.def
 ```
 
+## Run Singularity shell on EBI cluster
+```bash
+module load singularity
+# Pull from local
+bsub -M 30000 -n 4 -Is "singularity shell ../sing_conts/sviper.sif"
+# Pull from Sylabs Cloud
+bsub -Is "singularity shell library://ian_brettell/remote-builds/rb-601be58f9a193de1c6105e37"
+```
+
 ## Template `.def` file
 
-```sing
+### Add path to executable
+```
+%environment
+    PATH=$PATH:/SViper/build/
+```
+
+```
 Bootstrap: docker
 From: nvidia/cuda:10.0-runtime-ubuntu18.04
 
