@@ -2,6 +2,7 @@
 
 ## HTML with bells and whistles
 ```yaml
+date: '`r format(Sys.Date())`'
 output:
   html_document:
     toc: true
