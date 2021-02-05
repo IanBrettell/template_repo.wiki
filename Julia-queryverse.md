@@ -1,4 +1,4 @@
-## DataVoyager
+## DataVoyager
 
 ```julia
 using VegaDatasets
@@ -9,6 +9,8 @@ cars |> Voyager()
 ```
 
 ## Data wrangling
+
+### General
 
 ```julia
 cars |>
@@ -21,6 +23,14 @@ cars |>
 ```julia
 # load file
 load("us_cars.csv") |>
-    # plot
-    
+    # plot with vegalite
+    @vlplot(:point, x = :Miles_per_Gallon, y = :Weight_in_lbs, color = "Cylinders:n")
 ```
+### Load and save
+```julia
+# Load from `xlsx`
+load("data/cars.xlsx", "cars!C1:G41")
+# Save
+save("cars.csv", cars)
+```
+
