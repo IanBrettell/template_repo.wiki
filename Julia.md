@@ -62,6 +62,15 @@ using Pluto
 Pluto.run()
 ```
 
+## Remote tunnel
+
+1. Start a Pluto session on the remote
+1. Run:
+```bash
+ssh -v -NL 1234:localhost:1234 brettell@ebi 
+```
+3. Click on the link in the remote session!
+
 ## Add slider with default and showing value
 ```julia
 @bind arr_length Slider(2:1000; default = 50, show_value = true)
