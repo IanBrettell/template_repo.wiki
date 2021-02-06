@@ -23,6 +23,11 @@ git commitall "message goes here"
 git config --list
 ```
 
+## Edit global settings
+```bash
+git config --edit --global
+```
+
 ## Undo commits
 
 ```bash
