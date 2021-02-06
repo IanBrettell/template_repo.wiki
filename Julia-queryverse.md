@@ -34,3 +34,7 @@ load("data/cars.xlsx", "cars!C1:G41")
 save("cars.csv", cars)
 ```
 
+### Tables
+Implemented with `TableTraits.jl`
+* No abstract supertype.
+* Covers any tabular data package that can iterate named tuples.
