@@ -173,6 +173,15 @@ df = DataFrame(;x...)
 
 # Plotting
 
+## Interactive
+```julia
+using Interact
+@manipulate for N in 0:1000
+    <code>
+end
+```
+
+
 ## Distributions
 ```julia
 Plots.plot(Normal(0, 1))
