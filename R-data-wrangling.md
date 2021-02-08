@@ -13,3 +13,11 @@ final_df = final_df %>%
   dplyr::mutate(dplyr::across(c("p2", "p3"),
                               ~dplyr::recode(.x, !!!rename_vec)))
 ```
+
+## Dates
+
+### Incomplete dates
+```r
+# e.g. c("7/20", "2/19")
+lubridate::parse_date_time(DATE, orders = "my")
+```
