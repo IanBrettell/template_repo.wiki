@@ -59,3 +59,21 @@ ggsave(here("plots", "20210114_global_maf_distributions.svg"),
 ## Arrange in grid
 
 See here: <https://www.r-bloggers.com/2017/07/ggplot2-easy-way-to-mix-multiple-graphs-on-the-same-page/>
+
+## Reverse legend labels with `ggplotly`
+
+When using reversed labels in the plot, e.g. with `coord_flip`, `ggplotly` uses the default order.
+
+Solution from here: [https://stackoverflow.com/questions/59611914/reverse-the-legend-order-when-using-ggplotly](https://stackoverflow.com/questions/59611914/reverse-the-legend-order-when-using-ggplotly)
+
+```r
+reverse_legend_labels <- function(plotly_plot) {
+  n_labels <- length(plotly_plot$x$data)
+  plotly_plot$x$data[1:n_labels] <- plotly_plot$x$data[n_labels:1]
+  plotly_plot
+}
+
+violin_plot %>%
+  plotly::ggplotly(height = 1200, width = 800) %>%
+  reverse_legend_labels()
+```
