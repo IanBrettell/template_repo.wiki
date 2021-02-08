@@ -19,6 +19,11 @@ scales::show_col(new_pal(20))
 scale_colour_gradientn(colours = new_pal(100))
 ```
 
+### Get RGB codes from existing palette
+```r
+pal = hue_pal()(n)
+```
+
 ### Some test palettes
 
 ```r
