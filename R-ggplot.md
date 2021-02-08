@@ -31,7 +31,7 @@ riviera = c("#05668d", "#028090", "#00a896", "#02c39a", "#f0f3bd")
 pastels = c("#ffadad", "#ffd6a5", "#fdffb6", "#caffbf", "#9bf6ff", "#a0c4ff", "#bdb2ff", "#ffc6ff", "#fffffc")
 ```
 
-### Create named vector to use in `scale_fill_manual()` and the like
+### Create named vector to use in `scale_fill_manual()` and the like
 ```r
 fill_pal = c("Educational attainment" = "#00afbb",
              "Height" = "#FFBF00",
