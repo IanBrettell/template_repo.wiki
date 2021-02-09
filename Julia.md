@@ -194,3 +194,9 @@ Handy guide here: [http://mth229.github.io/graphing.html](http://mth229.github.i
 # plot(function_object, from, to) or plot(f, a, b)
 plot(sin, 0, 2pi)
 ```
+# `RCall`
+
+```julia
+using RCall
+@rlibrary ggplot2
+```
