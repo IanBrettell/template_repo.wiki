@@ -1,0 +1,160 @@
+# Snakefile for tracking (from mikk_behaviour)
+
+```python
+# import functions and packages
+from os.path import join
+import pandas as pd
+
+# load config file and provide content as config object
+configfile: "mikk_behaviour/CODE/config/config.yaml"
+
+# load all samples we want to process
+samples = pd.read_csv (config["sample_file"], comment="#", skip_blank_lines=True, sep="\t", index_col=0)
+
+# Globals
+ASSAYS = ["open_field", "novel_object"]
+QUADRANTS = ["q1", "q2", "q3", "q4"]
+
+# Rules
+rule all:
+    input:
+        expand("decompressed/{sample}.avi",
+            sample = samples.index),
+        expand("trimmed/{assay}/{sample}.avi",
+            sample = samples.index,
+            assay = ASSAYS),
+        expand("split/{assay}/{sample}_{quadrant}.avi",
+            sample = samples.index,
+            assay = ASSAYS,
+            quadrant = QUADRANTS),
+        expand("h5_ilastik_colour/{assay}/{sample}_{quadrant}.h5",
+            sample = samples.index,
+            assay = ASSAYS,
+            quadrant = QUADRANTS),
+        expand(join(config["ilastik_probs_out_dir"], "{assay}/{sample}_{quadrant}_Probabilities.h5"),
+            sample = samples.index,
+            assay = ASSAYS,
+            quadrant = QUADRANTS),
+        expand(join(config["ilastik_tracks_out_dir"], "{assay}/{sample}_{quadrant}_CSV-Table.csv.csv"),
+            sample = samples.index,
+            assay = ASSAYS,
+            quadrant = QUADRANTS),
+        expand(join(config["ilastik_objclass_out_dir"], "{assay}/{sample}_{quadrant}-{sample}_{quadrant}_table.csv"),
+            sample = samples.index,
+            assay = ASSAYS,
+            quadrant = QUADRANTS)#,
+#        expand(join(config["ilastik_objclass_out_dir"], "{assay}/{sample}_{quadrant}.csv"),
+#            sample = samples.index,
+#            assay = ASSAYS,
+#            quadrant = QUADRANTS)
+
+rule decompress:
+    input:
+        join(config["input_dir"], "{sample}.avi")
+    output:
+        "decompressed/{sample}.avi"
+    shell:
+        "{config[ffmpeg]} -i {input} -pix_fmt nv12 -f avi -vcodec rawvideo {output}"
+
+rule trim:
+    input:
+        "decompressed/{sample}.avi"
+    output:
+        "trimmed/{assay}/{sample}.avi"
+    run:
+        if wildcards.assay == "open_field":
+            start = samples.loc[wildcards.sample, "start_of"]
+            end = samples.loc[wildcards.sample, "end_of"]
+        else:
+            start = samples.loc[wildcards.sample, "start_no"]
+            end = samples.loc[wildcards.sample, "end_no"]
+        frame_rate = samples.loc[wildcards.sample, "frame_rate"]
+        cmd = f"{config['fiji']} --ij2 --headless --console --run scripts/trim.ijm 'input_avi=\"{input[0]}\",start=\"{start}\",end=\"{end}\",frame_rate=\"{frame_rate}\",output_avi=\"{output}\"'"
+        shell(cmd)
+
+rule split:
+    input:
+        "trimmed/{assay}/{sample}.avi"
+    output:
+        "split/{assay}/{sample}_{quadrant}.avi"
+    run:
+        if wildcards.quadrant == "q1":
+            quadrant_dims = samples.loc[wildcards.sample, "q1_dims"]
+        elif wildcards.quadrant == "q2":
+            quadrant_dims = samples.loc[wildcards.sample, "q2_dims"]
+        elif wildcards.quadrant == "q3":
+            quadrant_dims = samples.loc[wildcards.sample, "q3_dims"]
+        elif wildcards.quadrant == "q4":
+            quadrant_dims = samples.loc[wildcards.sample, "q4_dims"]
+        frame_rate = samples.loc[wildcards.sample, "frame_rate"]
+        cmd = f"{config['fiji']} --ij2 --headless --console --run scripts/split.ijm 'input_avi=\"{input[0]}\",output_avi=\"{output}\",frame_rate=\"{frame_rate}\",quadrant_dims=\"{quadrant_dims}\"'"
+        shell(cmd)
+
+rule convert_to_h5_colour:
+    input:
+        "split/{assay}/{sample}_{quadrant}.avi"
+    output:
+        "h5_ilastik_colour/{assay}/{sample}_{quadrant}.h5"
+    shell:
+        "python mikk_behaviour/CODE/scripts/avi2h5.py {input} {output}"
+
+rule ilastik_probs:
+    input:
+        "h5_ilastik_colour/{assay}/{sample}_{quadrant}.h5"
+    output:
+        join(config["ilastik_probs_out_dir"], "{assay}/{sample}_{quadrant}_Probabilities.h5")
+    shell:
+        "{config[ilastik]} \
+          --headless \
+          --project={config[ilastik_train_proj]} \
+          --readonly \
+          --raw_data={input} \
+          --export_source=\"Probabilities\" \
+          --output_filename_format={output}"
+
+rule ilastik_track:
+    input:
+        raw = "h5_ilastik_colour/{assay}/{sample}_{quadrant}.h5",
+        probs = join(config["ilastik_probs_out_dir"], "{assay}/{sample}_{quadrant}_Probabilities.h5")
+    params:
+        output_file = join(config["ilastik_tracks_out_dir"], "{assay}/{sample}_{quadrant}_CSV-Table.csv")
+    output:
+        join(config["ilastik_tracks_out_dir"], "{assay}/{sample}_{quadrant}_CSV-Table.csv.csv")
+    shell:
+        "{config[ilastik]} \
+          --headless \
+          --readonly \
+          --project={config[ilastik_track_proj]} \
+          --raw_data={input.raw} \
+          --prediction_maps={input.probs} \
+          --export_source=\"Plugin\" \
+          --export_plugin=\"CSV-Table\" \
+          --output_filename_format={params.output_file}"
+
+rule ilastik_objclass:
+    input:
+        raw = "h5_ilastik_colour/{assay}/{sample}_{quadrant}.h5",
+        probs = join(config["ilastik_probs_out_dir"], "{assay}/{sample}_{quadrant}_Probabilities.h5")
+    params:
+        output_file = join(config["ilastik_objclass_out_dir"], "{assay}/{sample}_{quadrant}.csv")
+    output:
+        join(config["ilastik_objclass_out_dir"], "{assay}/{sample}_{quadrant}-{sample}_{quadrant}_table.csv")
+    shell:
+        "{config[ilastik]} \
+          --headless \
+          --readonly \
+          --project={config[ilastik_objclass_proj]} \
+          --raw_data={input.raw} \
+          --prediction_maps={input.probs} \
+          --export_source=\"Object Predictions\" \
+          --table_filename={params.output_file}"
+
+rule objclass_rename:
+    input:
+        join(config["ilastik_objclass_out_dir"], "{assay}/{sample}_{quadrant}-{sample}_{quadrant}_table.csv")
+    output:
+        join(config["ilastik_objclass_out_dir"], "{assay}/{sample}_{quadrant}.csv")
+    shell:
+        "mv {input} {output}"
+
+```
