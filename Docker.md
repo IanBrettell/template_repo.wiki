@@ -8,7 +8,7 @@ docker build -t <tag> <directory/with/Dockerfile>
 
 ```bash
 # Wide
-docker system prune
+docker system prune --all
 # Remove exited images
 docker rm $(docker ps -q -f status=exited)
 # Clean dangling images
