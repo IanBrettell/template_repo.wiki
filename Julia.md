@@ -52,6 +52,24 @@ jupyter nbconvert --to markdown <path/to/notebook>
 jupyter nbconvert --to script <path/to/notebook>
 ```
 
+# Filesystem
+[https://docs.julialang.org/en/v1/base/file/](https://docs.julialang.org/en/v1/base/file/)
+```julia
+#Get the current working directory.
+pwd()
+# Temporarily change the current working directory to dir, apply function f and finally return to the original directory.
+cd(f::Function, dir::AbstractString=homedir())
+# Return the names in the directory dir or the current working directory if not given. 
+readdir(dir::AbstractString=pwd();
+    join::Bool = false,
+    sort::Bool = true,
+) -> Vector{String}
+#Return an iterator that walks the directory tree of a directory. 
+walkdir(dir; topdown=true, follow_symlinks=false, onerror=throw)
+#Make a new directory with name `path` and permissions `mode`.
+mkdir(path::AbstractString; mode::Unsigned = 0o777)
+```
+
 # Pluto
 
 ## Start Pluto
