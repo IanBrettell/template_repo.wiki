@@ -1,4 +1,25 @@
 # Setup
+
+## NVIDIA container
+
+Repo here: [https://ngc.nvidia.com/catalog/containers/hpc:julia/tags](https://ngc.nvidia.com/catalog/containers/hpc:julia/tags)
+
+```bash
+# Build on EBI cluster
+singularity build --remote sing_conts/julia_2.4.sif docker://nvcr.io/hpc/julia:2.4.0
+# Run in shell
+bsub \
+    -P gpu \
+    -gpu - \
+    -Is \
+    """
+    singularity shell \
+        --nv \
+        sing_conts/julia_2.4.sif
+    """
+```
+
+
 ## Set up project
 1. Navigate to repo and start julia
 ```bash
