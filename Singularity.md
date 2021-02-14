@@ -11,12 +11,33 @@ singularity build \
 ```
 
 ## Run Singularity shell on EBI cluster
+
+### Interactive
+
 ```bash
 module load singularity
 # Pull from local
 bsub -M 30000 -n 4 -Is "singularity shell ../sing_conts/sviper.sif"
 # Pull from Sylabs Cloud
 bsub -Is "singularity shell library://ian_brettell/remote-builds/rb-601be58f9a193de1c6105e37"
+```
+
+### Submit script
+```bash
+bsub \
+  -M 30000 \
+  -n 4 \
+  -o ../log/20210212_sviper_$sample.out \
+  -e ../log/20210212_sviper_$sample.err \
+  """
+  singularity exec $container \
+    sviper \
+      --candidate-vcf $ont_vcf \
+      --short-read-bam $ill_bam \
+      --long-read-bam $ont_bam \
+      --reference $ref \
+      --output-prefix $out_dir/$sample
+  """
 ```
 
 ## Template `.def` file
