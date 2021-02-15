@@ -77,3 +77,9 @@ violin_plot %>%
   plotly::ggplotly(height = 1200, width = 800) %>%
   reverse_legend_labels()
 ```
+
+## Remove panel grid lines
+```r
+plot +
+    theme(panel.grid = element_blank())
+```
