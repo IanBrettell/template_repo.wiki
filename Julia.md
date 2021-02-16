@@ -34,7 +34,9 @@ activate .
 ```julia
 add DataFrames CSV IJulia <other_packages>
 ```
+
 ## Start Jupyter notebook
+
 ```julia
 # enter pkg mode
 ]
@@ -64,6 +66,27 @@ ENV["JUPYTER"]="<path_to_jupyter>"
 Pkg.add("IJulia")
 Pkg.build("IJulia")
 ```
+
+## Port from remote to local
+
+```bash
+# Start interactive job
+bsub -m hx-noah-13-06 -Is bash
+# Start julia
+julia
+```
+
+```julia
+# Start jupyter notebook as normal
+using IJulia
+notebook(detached = true)
+# Then can quit Julia
+```
+
+
+
+```bash
+
 
 ## Convert notebook to other formats
 ```bash
