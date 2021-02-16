@@ -67,26 +67,34 @@ Pkg.add("IJulia")
 Pkg.build("IJulia")
 ```
 
-## Port from remote to local
+## Port from remote to local
+
+1. Start interactive job
 
 ```bash
-# Start interactive job
 bsub -m hx-noah-13-06 -Is bash
 # Start julia
 julia
 ```
 
+1. Start jupyter notebook as normal
+
 ```julia
-# Start jupyter notebook as normal
 using IJulia
-notebook(detached = true)
-# Then can quit Julia
+notebook(<project_dir>)
 ```
 
-
+1. Tunnel from local
 
 ```bash
+ssh -v -NL 8888:localhost:8888 ebi_jnb_in
+```
 
+*Note*: make sure port matches the one given with this:
+
+```bash
+jupyter notebook list
+```
 
 ## Convert notebook to other formats
 ```bash
