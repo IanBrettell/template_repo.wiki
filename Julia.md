@@ -173,6 +173,12 @@ df[!, [:labelimageId]]
 ```julia
 df[!, "labelimageId"]
 ```
+### Get row numbers
+
+```julia
+rownumber.(eachrow(df))
+```
+
 ### Reorder columns
 ```julia
 df[!, indexin(names(df), order)]
