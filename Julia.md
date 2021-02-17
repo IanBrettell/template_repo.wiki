@@ -24,7 +24,7 @@ bsub \
 1. Navigate to repo and start julia
 ```bash
 cd <repo>
-julia
+julia --threads 4
 ```
 2. Enter package mode by pressing `]`, and activate environment
 ```julia
