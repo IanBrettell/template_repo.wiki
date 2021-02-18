@@ -176,34 +176,52 @@ end
 test_str = join(["Height", traits[1]], "_")
 ```
 
-## Data frames
+# Data frames
 
-### Read in CSV
+## Read in CSV
 ```julia
 df = DataFrame(CSV.File(data_path))
 ```
+
+### Change number of rows and columns displayed
+```julia
+ENV["LINES"] = 30
+ENV["COLUMNS"] = 200
+```
+
 ### Get size (dimensions) of DF
 ```julia
 size(df)
 ```
-### Print head or tail
+
+### Print first or last
 ```julia
 first(df, 6)
 last(df, 6)
 ```
+
 ### Get column names
 ```julia
 names(df)
 ```
+
+### Add column
+```julia
+df[:SAMPLE] = sample
+```
+
 ### Extract column
+
 #### As data frame
 ```julia
 df[!, [:labelimageId]]
 ```
+
 #### As array
 ```julia
 df[!, "labelimageId"]
 ```
+
 ### Get row numbers
 
 ```julia
