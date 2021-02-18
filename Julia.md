@@ -286,8 +286,19 @@ Gadfly.set_default_plot_size(10cm, 8cm)
 ```
 
 ## Interactive
+
+### `Interact`
 ```julia
+using WebIO
+# In Jupyter notebooks
+WebIO.install_jupyter_labextension()
+# In Jupyter lab
+WebIO.install_jupyter_labextension(condajl=true)
+
 using Interact
+ui = button()
+display(ui)
+
 @manipulate for N in 0:1000
     <code>
 end
