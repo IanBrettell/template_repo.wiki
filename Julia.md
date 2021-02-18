@@ -183,6 +183,19 @@ test_str = join(["Height", traits[1]], "_")
 df = DataFrame(CSV.File(data_path))
 ```
 
+## Read in list of CSVs and bind into single DF
+```julia
+dfs = []
+for file in in_files
+    sample = replace(basename(file), ".csv" => "")
+    df = DataFrame(CSV.File(file, header = ["CHROM", "POS", "ALT", "SVLEN", "SVTYPE", "CHR2", "END","GT","LN","ST"]))
+    df[:SAMPLE] = sample
+    push!(dfs, df)
+end
+
+full_df = reduce(vcat, dfs)
+```
+
 ### Change number of rows and columns displayed
 ```julia
 ENV["LINES"] = 30
