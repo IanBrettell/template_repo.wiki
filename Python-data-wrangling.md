@@ -1,11 +1,25 @@
-## Load libraries
+# Libraries
 
 ```python
 import pandas as pd
 ```
-## Arrays
 
-### Append to array in loop
+### Install a conda package in the current Jupyter kernel
+
+```python
+import sys
+!conda install --yes --prefix {sys.prefix} numpy
+```
+
+#### Install a pip package in the current Jupyter kernel
+```python
+import sys
+!{sys.executable} -m pip install numpy
+````
+
+# Arrays
+
+## Append to array in loop
 ```python
 out = []
 for sample in samples.index:
@@ -18,3 +32,31 @@ for sample in samples.index:
 pd.read_csv(file, comment="#", skip_blank_lines=True, index_col=0)
 ```
 
+# Data frames
+
+## Read multiple CSVs and bind into single DF
+
+```python
+# Read files
+dfs = list()
+for f in target_files:
+  sample = os.path.basename(f).strip('.csv')
+  df = pd.read_csv(f,
+                   header = None,
+                   names = ['CHROM', 'POS', 'ALT', 'SVLEN', 'SVTYPE', 'CHR2', 'END','GT','LN','ST'],
+                   dtype = {'CHROM' : str,
+                            'POS' : np.int,
+                            'ALT' : str, 
+                            'SVLEN' : np.int, 
+                            'SVTYPE' : str,
+                            'CHR2' : str, 
+                            'END' : np.int, 
+                            'GT' : str, 
+                            'LN' : np.int, 
+                            'ST' : str})
+  df['SAMPLE'] = sample
+  dfs.append(df)
+
+# bind together
+full_df = pd.concat(dfs)
+```
