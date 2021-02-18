@@ -60,3 +60,9 @@ for f in target_files:
 # bind together
 full_df = pd.concat(dfs)
 ```
+
+## Summary stats
+
+```python
+host_df.describe(include='all')
+```
