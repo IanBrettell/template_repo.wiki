@@ -280,6 +280,11 @@ df = DataFrame(;x...)
 
 # Plotting
 
+## Change size of output in Jupyter
+```julia
+Gadfly.set_default_plot_size(10cm, 8cm)
+```
+
 ## Interactive
 ```julia
 using Interact
@@ -287,7 +292,6 @@ using Interact
     <code>
 end
 ```
-
 
 ## Distributions
 ```julia
