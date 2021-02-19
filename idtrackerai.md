@@ -39,3 +39,16 @@ NUMBER_OF_ANIMALS_DEFAULT = 2
 MIN_THRESHOLD_DEFAULT, MAX_THRESHOLD_DEFAULT = 0, 170
 MIN_AREA_DEFAULT, MAX_AREA_DEFAULT = 80, 300
 ```
+
+# Run on EBI cluster
+
+```
+homehps
+cd pilot
+bsub -M 10000 -XF -P gpu -gpu - -Is \
+    """
+    singularity shell \
+        --nv \
+        sing_conts/idtrackerai_cont.sif
+    """
+```
