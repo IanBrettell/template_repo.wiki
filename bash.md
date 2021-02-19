@@ -1,3 +1,11 @@
+# Export path
+
+```bash
+export PATH=$PATH:/usr/local/bin
+# Then send to `~/.bash_profile`
+echo 'export PATH=$PATH:/usr/local/bin'  >> ~/.bash_profile
+```
+
 # Aliases
 
 `alias ll='ls -lh'`
