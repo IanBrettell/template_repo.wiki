@@ -9,7 +9,6 @@ output:
     toc_float: true
     dev: 'svg'
     number_sections: true
-    keep_md: true
     pandoc_args: --lua-filter=color-text.lua
     highlight: pygments  
 ```
