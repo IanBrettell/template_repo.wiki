@@ -1,4 +1,36 @@
-# Snakefile for tracking (from mikk_behaviour)
+# Passing `config` variables
+
+## Into `input` and `output`
+
+```python
+input:
+        join(config["output_dir"], "raw/{sample}.tif")
+output:
+        join(config["output_dir"], "h5s/{sample}.h5")
+```
+
+## Into shell
+
+```python
+shell:
+    "{config[ilastik]} \
+        --headless \
+        --project={config[ilastik_project_pixclass]} \
+        --readonly \
+        --raw_data={input} \
+        --export_source=\"Probabilities\" \
+        --output_filename_format={output}"
+```
+
+## Into shell script script with quotes
+
+```python
+run:
+    cmd = f"{config['fiji']} --ij2 --headless --console --run {config['convert_to_h5_script']} 'input_tif=\"{input[0]}\",output_h5=\"{output}\"'"
+    shell(cmd)
+```
+
+# Snakefile for tracking (from mikk_behaviour)
 
 ```python
 # import functions and packages
