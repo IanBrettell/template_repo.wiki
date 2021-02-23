@@ -51,9 +51,8 @@ fill_pal = c("Educational attainment" = "#00afbb",
 ggsave(here("plots", "20210114_global_maf_distributions.svg"),
        device = "svg",
        units = "cm",
-       dpi = 400,
-       height = 12,
-       width = 19.5)
+       width = 19.5,
+       height = 12)
 ```
 
 ## Arrange in grid
