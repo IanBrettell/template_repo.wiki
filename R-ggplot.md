@@ -20,6 +20,7 @@ scale_colour_gradientn(colours = new_pal(100))
 ```
 
 ### Get RGB codes from existing palette
+
 ```r
 pal = hue_pal()(n)
 ```
@@ -36,7 +37,16 @@ riviera = c("#05668d", "#028090", "#00a896", "#02c39a", "#f0f3bd")
 pastels = c("#ffadad", "#ffd6a5", "#fdffb6", "#caffbf", "#9bf6ff", "#a0c4ff", "#bdb2ff", "#ffc6ff", "#fffffc")
 ```
 
+### Make palettes darker or lighter
+
+```r
+library(karyoploteR)
+darker(pal_paddle, amount = 100)
+lighter(pal_paddle, amount = 100)
+```
+
 ### Create named vector to use in `scale_fill_manual()` and the like
+
 ```r
 fill_pal = c("Educational attainment" = "#00afbb",
              "Height" = "#FFBF00",
