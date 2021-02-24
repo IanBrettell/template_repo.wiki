@@ -21,3 +21,26 @@ final_df = final_df %>%
 # e.g. c("7/20", "2/19")
 lubridate::parse_date_time(DATE, orders = "my")
 ```
+
+## Round up to nearest interval
+
+```r
+round.choose <- function(x, roundTo, dir = 1) {
+  if(dir == 1) {  ##ROUND UP
+    x + (roundTo - x %% roundTo)
+  } else {
+    if(dir == 0) {  ##ROUND DOWN
+      x - (x %% roundTo)
+    }
+  }
+}
+# Examples
+#> round.choose(17,5,1)   #round 17 UP to the next 5th
+#[1] 20
+#> round.choose(17,5,0)   #round 17 DOWN to the next 5th
+#[1] 15
+#> round.choose(17,2,1)   #round 17 UP to the next even number
+#[1] 18
+#> round.choose(17,2,0)   #round 17 DOWN to the next even number
+#[1] 16
+```
