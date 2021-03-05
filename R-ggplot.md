@@ -69,6 +69,24 @@ ggsave(here("plots", "20210114_global_maf_distributions.svg"),
 
 See here: <https://www.r-bloggers.com/2017/07/ggplot2-easy-way-to-mix-multiple-graphs-on-the-same-page/>
 
+## Arrange with picture
+
+See here: (https://brettellebi.github.io/mikk_genome/20210301_repeats.html#compile-into-final-figure)[https://brettellebi.github.io/mikk_genome/20210301_repeats.html#compile-into-final-figure]
+
+```r
+final_svtype = ggdraw() +
+  draw_plot(repeat_cov_plot,
+            x = 0, y = .7, width = .4, height = .3) +
+  draw_plot(hist_plot,
+            x = .4, y = .7, width = .6, height = .3) +
+  draw_image(circos_repeats_path,
+             x = 0, y = 0, width = 1, height = .7) +
+  draw_plot_label(label = c("A", "B", "C"), size = 15,
+                  x = c(0, .4, 0), y = c(1, 1, .7))
+
+final_svtype
+```
+
 ## Reverse legend labels with `ggplotly`
 
 When using reversed labels in the plot, e.g. with `coord_flip`, `ggplotly` uses the default order.
