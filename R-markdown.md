@@ -25,3 +25,9 @@ editor_options:
 {r, fig.show="hold", out.width='50%', fig.cap = "SNPs per Mb vs proportion of chr covered by exons"}
 # Then generate two plots inside chunk
 ```
+
+# Include images
+
+```r
+knitr::include_graphics("hv_6_29398579-32246747.png")
+```
