@@ -71,7 +71,7 @@ See here: <https://www.r-bloggers.com/2017/07/ggplot2-easy-way-to-mix-multiple-g
 
 ## Arrange with picture
 
-See here: (https://brettellebi.github.io/mikk_genome/20210301_repeats.html#compile-into-final-figure)[https://brettellebi.github.io/mikk_genome/20210301_repeats.html#compile-into-final-figure]
+See here: [https://brettellebi.github.io/mikk_genome/20210301_repeats.html#compile-into-final-figure](https://brettellebi.github.io/mikk_genome/20210301_repeats.html#compile-into-final-figure)
 
 ```r
 final_svtype = ggdraw() +
