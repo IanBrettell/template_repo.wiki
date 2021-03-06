@@ -112,3 +112,10 @@ From: nvidia/cuda:10.0-runtime-ubuntu18.04
     echo ". /opt/conda/etc/profile.d/conda.sh" >> $SINGULARITY_ENVIRONMENT
     echo ". activate idtrackerai" >> $SINGULARITY_ENVIRONMENT
 ```
+
+# Install `R` packages
+
+```singularity
+R --slave -e 'install.packages("devtools", repos="https://cloud.r-project.org/")'
+R --slave -e 'devtools::install_github("rstudio/tensorflow")'
+```
