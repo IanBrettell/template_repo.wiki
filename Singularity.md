@@ -115,7 +115,10 @@ From: nvidia/cuda:10.0-runtime-ubuntu18.04
 
 # Install `R` packages
 
+From here: [https://rviews.rstudio.com/2017/03/29/r-and-singularity/](https://rviews.rstudio.com/2017/03/29/r-and-singularity/)
+
 ```singularity
-R --slave -e 'install.packages("devtools", repos="https://cloud.r-project.org/")'
-R --slave -e 'devtools::install_github("rstudio/tensorflow")'
+%post
+    R --slave -e 'install.packages("devtools", repos="https://cloud.r-project.org/")'
+    R --slave -e 'devtools::install_github("rstudio/tensorflow")'
 ```
