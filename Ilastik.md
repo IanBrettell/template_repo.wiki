@@ -3,8 +3,9 @@
 ### New
 
 ```bash
-# Build container 
 module load singularity
+
+# Build container 
 singularity build \
   --remote ../sing_conts/Ilastik.sif \
   envs/20210306_Ilastik.def
@@ -15,16 +16,6 @@ bsub -M 50000 -n 16 -Is -XF "singularity run ../sing_conts/Ilastik.sif"
 # Run Ilastik
 /ilastik-release/run_ilastik.sh
 ```
-
-### Old
-
-```bash
-homehps
-cd panel_1
-bsub -M 50000 -n 16 -Is -XF "singularity run ../sing_conts/ilastik_local.simg"
-/nfs/software/birney/ilastik-1.3.3-Linux/run_ilastik.sh
-```
-
 ## Singularity definition file
 
 ```singularity
@@ -34,6 +25,15 @@ From: ilastik/ilastik-from-binary:1.4.0b13
 %post
     apt-get update
     apt-get install ffmpeg libsm6 libxext6  -y
+```
+
+### Old
+
+```bash
+homehps
+cd panel_1
+bsub -M 50000 -n 16 -Is -XF "singularity run ../sing_conts/ilastik_local.simg"
+/nfs/software/birney/ilastik-1.3.3-Linux/run_ilastik.sh
 ```
 
 ## Snakemake rules
