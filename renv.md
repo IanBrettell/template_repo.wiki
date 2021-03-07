@@ -8,3 +8,9 @@ renv::init()
 ```
 renv::restore()
 ```
+
+## Install packages on EBI cluster
+
+```r
+install.packages("magick", repo = "https://cloud.r-project.org")
+```
