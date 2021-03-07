@@ -31,7 +31,7 @@ singularity build \
 ```bash
 module load singularity
 
-bsub -XF -Is "singularity run ../sing_conts/baseR.sif"
+bsub -XF -Is "singularity shell ../sing_conts/baseR.sif"
 ```
 
 ## Tiffs
