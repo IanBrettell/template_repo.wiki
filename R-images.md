@@ -44,3 +44,36 @@ tif = ijtiff::read_tif(snakemake@input[[1]],
 # Write file
 ijtiff::write_tif(tif, snakemake@output[[1]])
 ```
+
+## Misc. image manipulation
+
+```r
+# read first frame of tiff
+frame_1 = ijtiff::read_tif(in_file, frames = 1)
+
+# display
+display(frame_1)
+
+# write to file (magick can't read directly...)
+ijtiff::write_tif(frame_1, "tmp.tif")
+
+# convert to magick image
+frame_1_m = magick::image_read("tmp.tif")
+
+# display
+magick::image_display(frame_1_m)
+
+# very big. show smaller
+magick::image_display(magick::image_scale(frame_1_m, 800))
+
+# add horizontal lines
+line_coords = c(135, 276, 429, 567, 712, 860)
+
+img = magick::image_draw(frame_1_m)
+abline(h = line_coords, col = "white")
+
+lined_img = image_scale(img, 1000)
+dev.off()
+
+image_write(lined_img, path = out_file, format = "png")
+```
