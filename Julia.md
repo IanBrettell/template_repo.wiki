@@ -19,6 +19,22 @@ bsub \
     """
 ```
 
+### Definition file
+
+```singularity
+Bootstrap: docker
+From: nvcr.io/hpc/julia:2.4.1
+
+%post
+    julia -e 'Pkg.init()'
+    julia -e 'Pkg.add("DataFrames")'
+    julia -e 'Pkg.add("Plots")'
+    julia -e 'Pkg.add("CSV")'
+    julia -e 'Pkg.add("StatsPlots")'
+    julia -e 'Pkg.add("Pluto")'
+    julia -e 'Pkg.add("Conda")'
+```
+
 
 ## Set up project
 1. Navigate to repo and start julia
