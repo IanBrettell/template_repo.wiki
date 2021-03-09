@@ -5,8 +5,10 @@
 Repo here: [https://ngc.nvidia.com/catalog/containers/hpc:julia/tags](https://ngc.nvidia.com/catalog/containers/hpc:julia/tags)
 
 ```bash
-# Build on EBI cluster
+# Build on EBI cluster from image
 singularity build --remote sing_conts/julia_2.4.sif docker://nvcr.io/hpc/julia:2.4.0
+# ... or from definition file
+singularity build --remote sing_conts/julia_2.4.1.sif mikk_paper/mikk_genome/envs/julia_gpu.def
 # Run in shell
 bsub \
     -P gpu \
@@ -23,7 +25,11 @@ bsub \
 
 ```singularity
 Bootstrap: docker
-From: nvcr.io/hpc/julia:2.4.1
+From: hpc/julia:v2.4.1
+Registry: nvcr.io
+
+%environment
+    export JULIA_DEPOT_PATH=:/opt/julia
 
 %post
     julia -e 'Pkg.init()'
