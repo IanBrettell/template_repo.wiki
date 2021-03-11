@@ -17,6 +17,14 @@ import sys
 !{sys.executable} -m pip install numpy
 ````
 
+# System
+
+## List full paths
+
+```python
+def list_full_paths(directory):
+    return [os.path.join(directory, file) for file in os.listdir(directory)]
+```
 # Arrays
 
 ## Append to array in loop
