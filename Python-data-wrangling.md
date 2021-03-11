@@ -22,6 +22,8 @@ import sys
 ## List full paths
 
 ```python
+import os
+
 def list_full_paths(directory):
     return [os.path.join(directory, file) for file in os.listdir(directory)]
 ```
