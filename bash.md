@@ -54,3 +54,9 @@ fi
 ```bash
 mkdir -p foo
 ```
+
+# Print range of lines
+
+```bash
+awk "NR==1,NR==1000" $file
+```
