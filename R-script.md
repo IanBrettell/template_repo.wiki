@@ -1,13 +1,13 @@
 # Use with Singularity
 
-Usually would use `Rscript --vanilla`, but that doesn't work with `renv` because `--vanilla` combines `--no-init-file` and `--no-site-file` with the other flags.
+Usually would use `Rscript --vanilla`, but that doesn't work with `renv` because `--vanilla` combines `--no-init-file` with the other flags.
 
 Running without `--vanilla` clogs the temp dir (?), leading to the following error: `bash Fatal error: cannot create 'R_TempDir'
 
 Thus...
 
 ```r
-Rscript --no-save --no-restore --no-environ $script
+Rscript --no-save --no-restore --no-environ --no-site-file $script
 ```
 
 # Start of R script (template):
