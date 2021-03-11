@@ -32,6 +32,12 @@ for sample in samples.index:
 pd.read_csv(file, comment="#", skip_blank_lines=True, index_col=0)
 ```
 
+# List comprehensions
+
+```python
+[os.path.splitext(file)[0] for file in os.listdir("../introgression/release-102/unzipped")]
+```
+
 # Data frames
 
 ## Read multiple CSVs and bind into single DF
