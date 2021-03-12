@@ -29,6 +29,14 @@ run:
     cmd = f"{config['fiji']} --ij2 --headless --console --run {config['convert_to_h5_script']} 'input_tif=\"{input[0]}\",output_h5=\"{output}\"'"
     shell(cmd)
 ```
+## Set params based on file
+
+```python
+params:
+    start = lambda wildcards: TRAINING_SAMPLES.loc[wildcards.training_sample, 'SAMPLE_START'],
+    end = lambda wildcards: TRAINING_SAMPLES.loc[wildcards.training_sample, 'SAMPLE_END']
+```
+
 
 # Snakefile for tracking (from mikk_behaviour)
 
