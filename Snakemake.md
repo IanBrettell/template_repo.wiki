@@ -32,6 +32,8 @@ run:
 ## Set params based on file
 
 ```python
+TRAINING_SAMPLES = pd.read_csv(config["training_samples_file"], comment="#", skip_blank_lines=True, sep=",", index_col=0)
+
 params:
     start = lambda wildcards: TRAINING_SAMPLES.loc[wildcards.training_sample, 'SAMPLE_START'],
     end = lambda wildcards: TRAINING_SAMPLES.loc[wildcards.training_sample, 'SAMPLE_END']
