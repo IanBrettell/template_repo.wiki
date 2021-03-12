@@ -39,6 +39,21 @@ params:
     end = lambda wildcards: TRAINING_SAMPLES.loc[wildcards.training_sample, 'SAMPLE_END']
 ```
 
+## Conditional shell 
+
+```python
+rule add_hdrr_coords:
+    input:
+        os.path.join(config["target_dir"], "segmented/{chr}_{subchr}/{segment}_{strand}.data.txt")
+    output:
+        os.path.join(config["target_dir"], "cleaned/{chr}_{subchr}/{segment}_{strand}.txt")
+    params:
+        command = lambda wildcards: "Rscript --no-save --no-restore --no-environ --no-site-file " + config['add_coord_script_forward'] + " $input $output" if wildcards.strand == "1" else "tmp_file=../tmp/" + wildcards.segment + "_" + wildcards.strand + ".data.txt ; tac $input > $tmp_file ; Rscript --no-save --no-restore --no-environ --no-site-file " + config['add_coord_script_reverse'] + " $tmp_file $input $output"
+    singularity:
+        config["sing_cont_r"]
+    shell:
+        "input={input}; output={output}; {params.command}"
+```
 
 # Snakefile for tracking (from mikk_behaviour)
 
