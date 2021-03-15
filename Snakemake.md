@@ -58,6 +58,7 @@ rule add_hdrr_coords:
 # Rscript
 
 **NOTE**: Path to the script must be relative to the `Snakefile`
+**NOTE**: Can't use snakemake's `script` function in the rule when working with `renv`.
 
 ```r
 #!/usr/bin/env Rscript
