@@ -39,7 +39,7 @@ params:
     end = lambda wildcards: TRAINING_SAMPLES.loc[wildcards.training_sample, 'SAMPLE_END']
 ```
 
-## Conditional shell 
+# Conditional shell 
 
 ```python
 rule add_hdrr_coords:
@@ -53,6 +53,27 @@ rule add_hdrr_coords:
         config["sing_cont_r"]
     shell:
         "input={input}; output={output}; {params.command}"
+```
+
+# Rscript
+
+**NOTE**: Path to the script must be relative to the `Snakefile`
+
+```r
+#!/usr/bin/env Rscript
+
+# Load libraries
+
+library(tidyverse)
+
+# Read in file, select target columns and write to table
+
+readr::read_csv(snakemake@input[[1]]) %>%
+  dplyr::select(FRAME = frame,
+                TRACKID = trackId,
+                COORD_X = Object_Center_0,
+                COORD_Y = Object_Center_1) %>%
+  readr::write_csv(snakemake@output[[1]])
 ```
 
 # Snakefile for tracking (from mikk_behaviour)
