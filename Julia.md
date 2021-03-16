@@ -29,16 +29,7 @@ From: hpc/julia:v2.4.1
 Registry: nvcr.io
 
 %environment
-    export JULIA_DEPOT_PATH=:/opt/julia
-
-%post
-    julia -e 'Pkg.init()'
-    julia -e 'Pkg.add("DataFrames")'
-    julia -e 'Pkg.add("Plots")'
-    julia -e 'Pkg.add("CSV")'
-    julia -e 'Pkg.add("StatsPlots")'
-    julia -e 'Pkg.add("Pluto")'
-    julia -e 'Pkg.add("Conda")'
+    export JULIA_DEPOT_PATH=/nfs/research1/birney/users/brettell/julia
 ```
 
 
