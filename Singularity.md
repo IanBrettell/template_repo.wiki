@@ -42,6 +42,14 @@ bsub \
 
 ## Template `.def` file
 
+### Specify registry
+
+```
+Bootstrap: docker
+From: hpc/julia:v2.4.1
+Registry: nvcr.io
+```
+
 ### Add path to executable
 ```
 %environment
