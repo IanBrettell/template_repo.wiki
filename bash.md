@@ -25,6 +25,7 @@ mkcd () {
   cd "$1"
 }
 ```
+
 ## For setting the date on outputs:
 
 ```bash
@@ -43,6 +44,7 @@ fi
 ```
 
 ## Directory
+
 ```bash
 if [[ -d "$DIRECTORY" ]]
 then
@@ -51,6 +53,7 @@ fi
 ```
 
 # Make directory if it doesn't exist
+
 ```bash
 mkdir -p foo
 ```
@@ -59,4 +62,10 @@ mkdir -p foo
 
 ```bash
 awk "NR==1,NR==1000" $file
+```
+
+# Set size of all subdirectories
+
+```bash
+du -sh {dir}
 ```
