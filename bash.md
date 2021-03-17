@@ -37,8 +37,13 @@ date_today=$(date +'%Y%m%d')
 ## File 
 
 ```bash
-if [[ -f <file> ]]
-then
+# Exists
+if [[ -f <file> ]]; then
+    echo "<file> exists on your filesystem."
+fi
+
+# Doesn't exist
+if [[ ! -f <file> ]]; then
     echo "<file> exists on your filesystem."
 fi
 ```
