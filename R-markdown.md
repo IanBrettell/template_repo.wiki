@@ -31,3 +31,20 @@ editor_options:
 ```r
 knitr::include_graphics("hv_6_29398579-32246747.png")
 ```
+
+## Automatically copy plot to folder of current notebook for rendering
+
+```r
+```{r, include = F}
+# copy to same directory as current notebook
+current_dir = dirname(rstudioapi::getSourceEditorContext()$path)
+
+new_path = file.path(current_dir, basename(file_out))
+
+if (file.exists(new_path) != T){
+  file.copy(file_out, new_path)
+}
+
+```{r}
+knitr::include_graphics(basename(file_out))
+```
