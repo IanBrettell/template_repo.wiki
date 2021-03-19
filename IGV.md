@@ -1,3 +1,15 @@
+# Use `conda`
+
+```bash
+conda create -n igv
+conda activate igv
+conda install -c bioconda igv
+
+bsub -M 50000 -n 16 -XF -Is bash
+conda activate igv
+igv
+```
+
 # Build container
 
 ## Definition file
