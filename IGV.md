@@ -1,4 +1,4 @@
-# Use `conda`
+# Use conda
 
 ```bash
 conda create -n igv
