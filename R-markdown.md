@@ -39,11 +39,9 @@ knitr::include_graphics("hv_6_29398579-32246747.png")
 # copy to same directory as current notebook
 current_dir = dirname(rstudioapi::getSourceEditorContext()$path)
 
-new_path = file.path(current_dir, basename(out_file))
+new_path = file.path(current_dir, basename(out_plot))
 
-if (file.exists(new_path) != T){
-  file.copy(out_file, new_path)
-}
+file.copy(out_plot, new_path, overwrite = T)
 
 ```{r}
 knitr::include_graphics(basename(out_file))
