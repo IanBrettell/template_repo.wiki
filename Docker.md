@@ -4,6 +4,17 @@
 docker build -t <tag> <directory/with/Dockerfile>
 ```
 
+## Run on local Mac
+
+```bash
+docker run -dit -v ~/Documents/Repositories/Mafs/:/mount julia:1.6.0
+```
+
+Where:
+- `-d`: detached
+- `-it`: interactive
+- `-v`: mount directory
+
 ## Clear cache
 
 ```bash
