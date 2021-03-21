@@ -28,10 +28,18 @@ Bootstrap: docker
 From: hpc/julia:v2.4.1
 Registry: nvcr.io
 
+# Set depot path for wherever you want to house your packages
 %environment
     export JULIA_DEPOT_PATH=/nfs/research1/birney/users/brettell/julia
 ```
 
+## Docker container
+
+```bash
+docker run -dit -p 8090:8090 -v ~/Documents/Repositories/Mafs/:/mount julia:1.6.0
+using Pluto
+Pluto.run(;host="0.0.0.0", port=8090)
+```
 
 ## Set up project
 1. Navigate to repo and start julia
