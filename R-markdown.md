@@ -44,5 +44,5 @@ new_path = file.path(current_dir, basename(out_plot))
 file.copy(out_plot, new_path, overwrite = T)
 
 ```{r}
-knitr::include_graphics(basename(out_file))
+knitr::include_graphics(basename(out_plot))
 ```
