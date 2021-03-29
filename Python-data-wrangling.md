@@ -30,10 +30,20 @@ def list_full_paths(directory):
 # Arrays
 
 ## Append to array in loop
+
 ```python
 out = []
 for sample in samples.index:
     out.append(samples.loc[sample, "int_floor"])
+```
+
+## Read file into list
+
+```python
+with open(filename) as f:
+    content = f.readlines()
+# you may also want to remove whitespace characters like `\n` at the end of each line
+content = [x.strip() for x in content] 
 ```
 
 ## Read in file with index
