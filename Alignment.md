@@ -1,5 +1,7 @@
 # Snakemake pipeline
 
+From here: [https://github.com/brettellebi/mikk_genome/tree/master/code/snakemake/introgression](https://github.com/brettellebi/mikk_genome/tree/master/code/snakemake/introgression)
+
 ## Snakefile
 
 ```python
