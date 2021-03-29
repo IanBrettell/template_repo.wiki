@@ -183,24 +183,6 @@ rule kaga_merge_chr_vcfs:
             O={output} \
             TMP_DIR={config[tmp_dir]}
         """
-
-rule kaga_merge_mikk_vcf:
-    input:
-        kaga_vcf = os.path.join(config["vcf_dir"], "merged/kaga.vcf.gz"),
-        mikk_vcf = os.path.join(config["vcf_dir"], "full-run_line-ids.vcf.gz")
-    output:
-        os.path.join(config["vcf_dir"], "full-run_line-ids_with-kaga.vcf.gz")
-    singularity:
-        config["bcftools"]
-    shell:
-        """
-        bcftools merge \
-            {input.kaga_vcf} \
-            {input.mikk_vcf} \
-            --output {output} \
-            --output-type z \
-            --missing-to-ref
-        """
 ```
 
 ## Cluster config
