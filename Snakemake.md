@@ -39,6 +39,15 @@ params:
     end = lambda wildcards: TRAINING_SAMPLES.loc[wildcards.training_sample, 'SAMPLE_END']
 ```
 
+# Clean snakemake directory on successful run
+
+```python
+import shutil
+
+onsuccess:
+    shutil.rmtree(".snakemake")
+```
+
 # Conditional shell 
 
 ```python
