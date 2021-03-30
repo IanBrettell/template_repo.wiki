@@ -14,6 +14,14 @@ final_df = final_df %>%
                               ~dplyr::recode(.x, !!!rename_vec)))
 ```
 
+## Rename columns matching string
+
+```r
+df %>%
+  # Substitute dash for underscore
+  dplyr::rename_at(vars(contains("-")), ~str_replace(., "-", "_"))
+```
+
 ## Dates
 
 ### Incomplete dates
