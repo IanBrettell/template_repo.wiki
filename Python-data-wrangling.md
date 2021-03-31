@@ -87,6 +87,12 @@ for f in target_files:
 full_df = pd.concat(dfs)
 ```
 
+## Select columns
+
+```python
+df_filt = df.loc[:, df.columns.str.contains('KW|iCab|Ho5') == False]
+```
+
 ## Summary stats
 
 ```python
