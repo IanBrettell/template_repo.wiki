@@ -41,6 +41,8 @@ params:
 
 # Clean snakemake directory on successful run
 
+DON'T DO THIS! Just add .snakemake to .gitignore to avoid it clogging up the git log.
+
 ```python
 import shutil
 
