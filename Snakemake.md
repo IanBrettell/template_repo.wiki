@@ -71,6 +71,34 @@ rule add_hdrr_coords:
 **NOTE**: Path to the script must be relative to the `Snakefile`
 **NOTE**: Can't use snakemake's `script` function in the rule when working with `renv`.
 
+And add this to `config.yaml`
+
+```yaml
+rscript_command:
+    "Rscript --no-save --no-restore --no-environ --no-site-file"
+```
+
+Rule:
+
+```python
+rule combine_sliding_windows_data_mikk:
+    input:
+        expand(os.path.join("../introgression/abba_baba/abba_sliding_mikk/{{mikk_line}}", "wsize_" + config["sliding_window_length_131"] + "_msites_" + config["minimum_sites_131"], "{p1}_{p2}_{chr}.txt"),
+                p1 = P1S,
+                p2 = P2S_AND_KAGA,
+                chr = list(set(CHRS)))
+    output:
+        os.path.join("data/introgression/abba_sliding_final_mikk", config["sliding_window_length_131"] + "_" + config["minimum_sites_131"], "{mikk_line}.txt")
+    singularity:
+        config["r-base"]
+    shell:
+        """
+        {config[rscript_command]} {config[combine_sliding_window_data_script]} --input {input} --output {output}
+        """
+```
+
+Script:
+
 ```r
 #!/usr/bin/env Rscript
 
