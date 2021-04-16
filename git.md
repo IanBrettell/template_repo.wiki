@@ -28,6 +28,13 @@ git config --list
 git config --edit --global
 ```
 
+## Add name and email so that contributions are recorded
+
+```bash
+git config --global user.name "brettellebi"
+git config --global user.email "brettell@ebi.ac.uk"
+```
+
 ## Undo commits
 
 ```bash
