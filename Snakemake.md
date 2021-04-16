@@ -1,3 +1,7 @@
+# Example directories:
+
+* [https://github.com/brettellebi/mikk_genome/tree/master/code/snakemake/introgression](https://github.com/brettellebi/mikk_genome/tree/master/code/snakemake/introgression)
+
 # Passing `config` variables
 
 ## Into `input` and `output`
