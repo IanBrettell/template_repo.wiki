@@ -35,3 +35,11 @@ googledrive::drive_find("AFL bets")
 googledrive::drive_mv("2021 AFL bets", path = as_id("1s4PcHNZrjKzJL13yiy4XfnAS5h2-sTim"))
 ```
 
+### Update cells in sheet
+
+```r
+googlesheets4::range_write("1TM_bYj3bbiysHYFze0aJ0mwvLWLdTgML2IHouxXmhVE",
+                           out_final,
+                           sheet = "round_9",
+                           range = "A1:L10")
+```
