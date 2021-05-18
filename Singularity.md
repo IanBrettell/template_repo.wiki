@@ -1,10 +1,18 @@
 ## Get auth key to remote build
+
 ```bash
 singularity remote login
 ```
 
 ## Remote build
+
 ```bash
+# Codon
+singularity build \
+  --remote ../../containers/r-base_4.0.5.sif \
+  envs/r-base_4.0.5.def
+
+# EBI
 singularity build \
   --remote ../sing_conts/sviper.sif \
   envs/sviper/20210204_sviper.def
