@@ -1,3 +1,10 @@
+## Load singularity
+
+```bash
+# Codon
+module load singularity-3.7.0-gcc-9.3.0-dp5ffrp
+```
+
 ## Get auth key to remote build
 
 ```bash
