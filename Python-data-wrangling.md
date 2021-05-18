@@ -90,6 +90,10 @@ full_df = pd.concat(dfs)
 ## Select columns
 
 ```python
+# by name
+pop_new = pop_file.loc[:, ['Sample', 'Population']]
+
+# "contains"
 df_filt = df.loc[:, df.columns.str.contains('KW|iCab|Ho5') == False]
 ```
 
