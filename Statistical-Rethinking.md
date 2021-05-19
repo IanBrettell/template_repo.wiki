@@ -30,6 +30,15 @@ prior_h = rnorm(1e4, sample_mu, sample_sigma)
 rethinking::dens(prior_h)
 ```
 
+### Extract samples from the prior
+
+```r
+prior = rethinking::extract.prior( m5.1 )
+mu = rethinking::link( m5.1 , 
+            post=prior , 
+            data=list( A=c(-2,2) ) )
+```
+
 ## Fit the model
 
 ```r
