@@ -43,6 +43,13 @@ params:
     end = lambda wildcards: TRAINING_SAMPLES.loc[wildcards.training_sample, 'SAMPLE_END']
 ```
 
+# Set params based on input/output
+
+```python
+params:
+    output_dir = lambda wildcards, output: os.path.dirname(str(output))
+```
+
 # Clean snakemake directory on successful run
 
 DON'T DO THIS! Just add .snakemake to .gitignore to avoid it clogging up the git log.
