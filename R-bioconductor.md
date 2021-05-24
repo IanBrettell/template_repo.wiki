@@ -38,7 +38,7 @@ exon_ranges = biomaRt::getBM(attributes = c("chromosome_name",
 # List databases
 biomaRt::listMarts()
 
-# Choose database and list datasets within it
+# Choose database (biomart) and list datasets within it
 mart = biomaRt::useMart("ENSEMBL_MART_SNP")
 listDatasets(mart)
 
