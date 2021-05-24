@@ -2,6 +2,8 @@
 
 ## Pull data
 
+### Medaka
+
 ```r
 ## Select dataset
 olat_mart = biomaRt::useEnsembl(biomart = "ensembl", dataset = "olatipes_gene_ensembl")
@@ -30,4 +32,21 @@ exon_ranges = biomaRt::getBM(attributes = c("chromosome_name",
                                           end.field = "exon_chrom_end")
 ```
 
-# GenomicRanges
+### Humans
+
+```r
+# List databases
+biomaRt::listMarts()
+
+# Choose database and list datasets within it
+mart = biomaRt::useMart("ENSEMBL_MART_SNP")
+listDatasets(mart)
+
+# Choose dataset
+mart = biomaRt::useMart(biomart = "ENSEMBL_MART_SNP", dataset = "hsapiens_snp")
+
+# List attributes available in dataset
+biomaRt::listAttributes(mart)
+
+
+```
