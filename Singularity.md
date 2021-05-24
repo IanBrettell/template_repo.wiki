@@ -145,3 +145,7 @@ From here: [https://rviews.rstudio.com/2017/03/29/r-and-singularity/](https://rv
     R --slave -e 'install.packages("devtools", repos="https://cloud.r-project.org/")'
     R --slave -e 'devtools::install_github("rstudio/tensorflow")'
 ```
+
+# Recipes
+
+<https://github.com/brettellebi/mikk_genome/blob/master/envs/bcftools_1.9.def>
