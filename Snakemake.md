@@ -2,6 +2,10 @@
 
 * [https://github.com/brettellebi/mikk_genome/tree/master/code/snakemake/introgression](https://github.com/brettellebi/mikk_genome/tree/master/code/snakemake/introgression)
 
+## Installing non-conda R packages in conda env
+
+https://stackoverflow.com/questions/64617670/best-way-for-installing-non-conda-dependencies-in-snakemake-conda-environments
+
 # Passing `config` variables
 
 ## Into `input` and `output`
