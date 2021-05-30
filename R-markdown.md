@@ -46,3 +46,15 @@ file.copy(out_plot, new_path, overwrite = T)
 ```{r}
 knitr::include_graphics(basename(out_plot))
 ```
+
+# Tufte format
+
+Examples:
+
+* https://brettellebi.github.io/statistical_rethinking/
+
+## Latex in figure captions
+
+```r
+$\\mu$
+```
