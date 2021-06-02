@@ -2,6 +2,7 @@
 
 ```bash
 # Codon
+## NOTE: can only be loaded on login node
 module load singularity-3.7.0-gcc-9.3.0-dp5ffrp
 ```
 
