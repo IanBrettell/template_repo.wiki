@@ -17,7 +17,9 @@ rethinking::dens(samples)
 [https://brettellebi.github.io/statistical_rethinking/3-2-sampling-to-summarize.html](https://brettellebi.github.io/statistical_rethinking/3-2-sampling-to-summarize.html)
 
 ```r
+# PI gives you the central area, with .25 left over in each tail
 rethinking::PI(samples, prob = .5)
+# HDPI keeps the highest point
 rethinking::HPDI(samples, prob = 0.5)
 ```
  
