@@ -14,12 +14,27 @@ final_df = final_df %>%
                               ~dplyr::recode(.x, !!!rename_vec)))
 ```
 
+## Nested if else
+
+https://stackoverflow.com/questions/52028764/multiple-condition-if-else-using-dplyr-custom-function-or-purr
+
+```r
+df %>% 
+  dplyr::mutate(RISK_ALLELE = dplyr::case_when(
+    risk_allele == COUNTED ~ "counted",
+    risk_allele == ALT ~ "alt",
+    TRUE ~ NA_character_
+    )
+# Where the last is a catch-all for any rows that don't match the criteria
+```
+
 ## Rename columns matching string
 
 ```r
-df %>%
-  # Substitute dash for underscore
-  dplyr::rename_at(vars(contains("-")), ~str_replace(., "-", "_"))
+test %>%
+    dplyr::rename_with(~str_split(.x, pattern = "_", simplify = T) %>% 
+                       subset(select = 1),
+                       .cols = matches("_"))
 ```
 
 ## Dates
