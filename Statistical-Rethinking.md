@@ -25,6 +25,8 @@ rethinking::HPDI(samples, prob = 0.5)
  
 ## Prior predictive simulation
 
+### Basic example
+
 ```r
 sample_mu = rnorm(1e4, 178, 20)
 sample_sigma = runif(1e4, 0, 50)
