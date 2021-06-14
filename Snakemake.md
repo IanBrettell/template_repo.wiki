@@ -2,6 +2,15 @@
 
 * [https://github.com/brettellebi/mikk_genome/tree/master/code/snakemake/introgression](https://github.com/brettellebi/mikk_genome/tree/master/code/snakemake/introgression)
 
+## Wrappers
+
+Don't use, because when running on many samples, they throw the following error:
+
+```bash
+CalledProcessError in line 123 of /hps/software/users/birney/ian/repos/somites/workflow/rules/04_F2_calling_blocks.smk:
+Command 'source /hps/software/users/birney/ian/miniconda3/envs/snakemake_6.4.1/bin/activate '/hps/software/users/birney/ian/repos/somites/.snakemake/conda/997d854f9e6599c1977b14c8c5c1fcaf'; set -euo pipefail;  /hps/software/users/birney/ian/miniconda3/envs/snakemake_6.4.1/bin/python3.9 /hps/software/users/birney/ian/repos/somites/.snakemake/scripts/tmpzjap6q0s.wrapper.py' returned non-zero exit status 1.
+```
+
 ## Installing non-conda R packages in conda env
 
 https://stackoverflow.com/questions/64617670/best-way-for-installing-non-conda-dependencies-in-snakemake-conda-environments
@@ -291,3 +300,4 @@ rule objclass_rename:
         "mv {input} {output}"
 
 ```
+
