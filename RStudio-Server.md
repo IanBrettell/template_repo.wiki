@@ -93,3 +93,5 @@ Where:
 ```bash
 ssh -v -NL 8787:localhost:8787 codon_rserver_in
 ```
+
+Question on port issue: https://stackoverflow.com/questions/18705453/ssh-l-connection-successful-but-localhost-port-forwarding-not-working-channel
