@@ -6,6 +6,8 @@
 
 ```bash
 ssh -o proxycommand="ssh ayang@ligate.ebi.ac.uk proxy %h" ayang@noah-login-01 -L 8787:localhost:8787
+# Adapted
+ssh -o proxycommand="ssh -p 2244 brettell@ligate.ebi.ac.uk proxy %h" brettell@noah-login-01 -L 8787:localhost:8787
 ```
 
 1. Start screen
