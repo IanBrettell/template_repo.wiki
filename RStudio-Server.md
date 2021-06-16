@@ -66,7 +66,7 @@ With guidance from https://community.rstudio.com/t/permission-error-when-running
 Which suggests binding an address outside the container to `/var/lib/rstudio-server`, e.g. `$RSTUDIO_DB:/var/lib/rstudio-server`
 ```bash
 bsub -Is bash
-bsub -M 4096 -m hl-codon-33-01 -Is "singularity exec --bind /hps/software/users/birney/ian/rstudio_db:/var/lib/rstudio-server containers/rocker_rstudio_4.1.0.sif rserver --www-address=127.0.0.1"
+bsub -M 4096 -m hl-codon-33-01 -Is "singularity exec --bind /hps/software/users/birney/ian/rstudio_db:/var/lib/rstudio-server containers/rocker_rstudio_4.1.0.sif rserver --www-address=127.0.0.1 --www-port=8787"
 ```
 
 ### Copy node and paste as Hostname in `~/.ssh/config`:
@@ -92,6 +92,8 @@ Where:
 
 ```bash
 ssh -v -NL 8787:localhost:8787 codon_rserver_in
+# or
+ssh -v -NL :8787:127.0.0.1:8787 codon nc brettell@hl-codon-33-01
 ```
 
 Question on port issue: https://stackoverflow.com/questions/18705453/ssh-l-connection-successful-but-localhost-port-forwarding-not-working-channel
