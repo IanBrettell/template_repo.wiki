@@ -43,6 +43,45 @@ pastels = c("#ffadad", "#ffd6a5", "#fdffb6", "#caffbf", "#9bf6ff", "#a0c4ff", "#
 library(karyoploteR)
 darker(pal_paddle, amount = 100)
 lighter(pal_paddle, amount = 100)
+
+# To avoid loading karyoploteR...
+darker = function (col, amount = 150) 
+{
+    if (!all(is.color(col))) 
+        stop("All elements in col must be valid colors. Use is.col(col) to check it.")
+    if (!methods::is(amount, "numeric") || length(amount) != 
+        1) 
+        stop("amount must be a single number")
+    if (amount > 255 || amount < 0) 
+        stop("amount must be a number between 0 and 255")
+    .darker <- function(col, amount) {
+        if (is.na(col)) 
+            return(NA)
+        new.col <- ((grDevices::col2rgb(col)) - amount)/255
+        new.col[new.col[, 1] < 0, 1] <- 0
+        return(grDevices::rgb(t(new.col)))
+    }
+    return(unlist(lapply(col, .darker, amount)))
+}
+
+lighter = function (col, amount = 150) 
+{
+    if (!all(is.color(col))) 
+        stop("All elements in col must be valid colors. Use is.col(col) to check it.")
+    if (!methods::is(amount, "numeric") || length(amount) != 
+        1) 
+        stop("amount must be a single number")
+    if (amount > 255 || amount < 0) 
+        stop("amount must be a number between 0 and 255")
+    .lighter <- function(col, amount) {
+        if (is.na(col)) 
+            return(NA)
+        new.col <- ((grDevices::col2rgb(col)) + amount)/255
+        new.col[new.col[, 1] > 1, 1] <- 1
+        return(grDevices::rgb(t(new.col)))
+    }
+    return(unlist(lapply(col, .lighter, amount)))
+}
 ```
 
 ### Create named vector to use in `scale_fill_manual()` and the like
