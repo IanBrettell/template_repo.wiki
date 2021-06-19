@@ -22,6 +22,20 @@ rethinking::PI(samples, prob = .5)
 # HDPI keeps the highest point
 rethinking::HPDI(samples, prob = 0.5)
 ```
+
+## Standardisation
+
+Standardising helps us both get a reliable approximation of the posterior as well as build reasonable priors.
+
+```r
+d$K <- standardize( d$kcal.per.g )
+d$N <- standardize( d$neocortex.perc )
+d$M <- standardize( log(d$mass) )
+```
+
+## Transformation
+
+In the milk dataset we use the log(female body mass) as a predictor. Why log instead of raw mass? Because taking the log of a measure translates the measure into **magnitudes**. 
  
 ## Prior predictive simulation
 
