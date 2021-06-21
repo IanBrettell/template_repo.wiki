@@ -44,6 +44,12 @@ From: julia:1.6.1
     export JULIA_DEPOT_PATH=/hps/software/users/birney/ian/software/julia_1.6
 ```
 
+Then build:
+
+```bash
+singularity build --remote containers/julia_1.6.1 {DEFINITION_FILE}
+```
+
 ## Docker container
 
 ```bash
