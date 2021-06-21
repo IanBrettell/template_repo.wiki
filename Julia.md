@@ -47,7 +47,7 @@ From: julia:1.6.1
 Then build:
 
 ```bash
-singularity build --remote containers/julia_1.6.1 {DEFINITION_FILE}
+singularity build --remote containers/julia_1.6.1.sif {DEFINITION_FILE}
 ```
 
 ## Docker container
