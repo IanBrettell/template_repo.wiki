@@ -58,3 +58,14 @@ Examples:
 ```r
 $\\mu$
 ```
+
+# LaTeX generally
+
+## Big chunk
+
+```latex
+$$
+y_i \sim Normal(\mu, \sigma) \\
+\mu_i = \alpha + \beta x_i
+$$
+```
