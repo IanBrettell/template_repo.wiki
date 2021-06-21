@@ -33,6 +33,17 @@ Registry: nvcr.io
     export JULIA_DEPOT_PATH=/nfs/research1/birney/users/brettell/julia
 ```
 
+#### Codon
+
+```singularity
+Bootstrap: docker
+From: julia:1.6.1
+
+# Set depot path for wherever you want to house your packages
+%environment
+    export JULIA_DEPOT_PATH=/hps/software/users/birney/ian/software/julia_1.6
+```
+
 ## Docker container
 
 ```bash
