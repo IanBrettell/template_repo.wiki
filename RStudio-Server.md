@@ -53,8 +53,14 @@ ssh proxy-codon
 ## 3. Start interactive job
 
 ```bash
-bsub -Is "singularity exec --bind /hps/software/users/birney/ian/rstudio_db:/var/lib/rstudio-server co
-ntainers/rocker_rstudio_4.1.0.sif rserver --www-port=8787"
+bsub -Is """
+singularity exec --bind /hps/software/users/birney/ian/rstudio_db:/var/lib/rstudio-server \
+                 --bind /hps/software/users/birney/ian/tmp:/tmp \
+                 --bind /hps/software/users/birney/ian/run:/run \
+                 containers/rocker_rstudio_4.1.0.sif rserver \
+                     --www-port=8787 \
+                     --server-working-dir=/hps/software/users/birney/ian
+"""
 ```
 
 ## 4. Take note of which node jupyter is running on
