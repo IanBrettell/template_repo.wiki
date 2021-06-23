@@ -108,7 +108,7 @@ jupyter-lab --no-browser --ip=0.0.0.0 --port=9000
 
 e.g. `hl-codon-44-04`
 
-## 6. Open a new terminal and create the tunnel
+## 6. Open a new terminal and create the tunnel
 
 ```bash
 ssh -L 1111:hl-codon-44-04:9000 proxy-codon
