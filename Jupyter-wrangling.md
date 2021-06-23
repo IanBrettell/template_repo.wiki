@@ -98,7 +98,7 @@ ssh proxy-codon
 bsub -M 20000 -R rusage[mem=8192] -Is bash
 ```
 
-## 4. Start jupyter server
+## 4. Start jupyter server
 
 ```bash
 jupyter-lab --no-browser --ip=0.0.0.0 --port=9000
