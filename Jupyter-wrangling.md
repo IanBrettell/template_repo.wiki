@@ -113,3 +113,7 @@ e.g. `hl-codon-44-04`
 ```bash
 ssh -L 1111:hl-codon-44-04:9000 proxy-codon
 ```
+
+## 7. Open Jupyter
+
+http://localhost:1111/
