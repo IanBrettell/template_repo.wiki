@@ -72,3 +72,44 @@ tmux kill-session -t session_name
 ```
 Ctrl+b d
 ```
+
+# Codon
+
+## 1. Configure `~/.ssh/config`
+
+Add this:
+
+```
+Host proxy-codon
+    Hostname codon-login.ebi.ac.uk
+    ProxyJump ligate.ebi.ac.uk:2244
+    ProxyCommand ssh ligate.ebi.ac.uk proxy %h
+```
+
+## 2. Access the cluster
+
+```bash
+ssh proxy-codon
+```
+
+## 3. Start interactive job
+
+```bash
+bsub -M 20000 -R rusage[mem=8192] -Is bash
+```
+
+## 4. Start jupyter server
+
+```bash
+jupyter-lab --no-browser --ip=0.0.0.0 --port=9000
+```
+
+## 5. Take note of which node jupyter is running on
+
+e.g. `hl-codon-44-04`
+
+## 6. Open a new terminal and create the tunnel
+
+```bash
+ssh -L 1111:hl-codon-44-04:9000 proxy-codon
+```
