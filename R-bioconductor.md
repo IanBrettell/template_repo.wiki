@@ -50,3 +50,33 @@ biomaRt::listAttributes(mart)
 
 
 ```
+
+## Filter for specific values and attributes
+
+```r
+olat_mart = biomaRt::useEnsembl(biomart = "ensembl", dataset = "olatipes_gene_ensembl")
+
+# List available attributes 
+test = biomaRt::listAttributes(olat_mart)
+
+# Specify target attributes
+target_atts = c("ensembl_transcript_id_version",
+                "chromosome_name",
+                "transcript_start",
+                "transcript_end",
+                "ensembl_gene_id",
+                "entrezgene_id",
+                "external_gene_name",
+                "external_gene_source",
+                "hgnc_symbol",
+                "start_position",
+                "end_position",
+                "strand"
+                )
+
+# Get relevant info filtering for transcript names
+out = biomaRt::getBM(target_atts,
+                     filters = "ensembl_transcript_id_version",
+                     values = df$transcripts,
+                     mart = olat_mart)
+```
