@@ -31,69 +31,44 @@ ssh -L 8787:localhost:8787 hx-noah-20-01
 4. Once finished, close the web browser and kill the interactive job.
 
 
-## Progress
+# Progress on Codon
 
-In `~/.ssh/config`:
-```bash
-Host codon_rserver
+## 1. Configure `~/.ssh/config`
+
+Add this:
+
+```
+Host proxy-codon
     Hostname codon-login.ebi.ac.uk
-    User brettell
     ProxyJump ligate.ebi.ac.uk:2244
-    IdentityFile ~/.ssh/ebi_rsa
-    ProxyCommand ssh codon nc %h %p
-    DynamicForward 8877
-    ServerAliveInterval 10
+    ProxyCommand ssh ligate.ebi.ac.uk proxy %h
 ```
 
-### Log on to cluster
+## 2. Access the cluster
 
 ```bash
-ssh codon_rserver -L 8787:localhost:8787
+ssh proxy-codon
 ```
 
-### Download container
+## 3. Start interactive job
 
 ```bash
-homesft
-module load singularity-3.7.0-gcc-9.3.0-dp5ffrp
-singularity build --remote containers/rocker_rstudio_4.1.0.sif docker://rocker/rstudio:4.1.0
+bsub -Is "singularity exec --bind /hps/software/users/birney/ian/rstudio_db:/var/lib/rstudio-server co
+ntainers/rocker_rstudio_4.1.0.sif rserver --www-port=8787"
 ```
 
-### Start interactive job
+## 4. Take note of which node jupyter is running on
 
-With guidance from https://community.rstudio.com/t/permission-error-when-running-rstudio-inside-a-singularity-instance-resolved/100161
+e.g. `hl-codon-44-04`
 
-Which suggests binding an address outside the container to `/var/lib/rstudio-server`, e.g. `$RSTUDIO_DB:/var/lib/rstudio-server`
-```bash
-bsub -Is bash
-bsub -M 4096 -m hl-codon-33-01 -Is "singularity exec --bind /hps/software/users/birney/ian/rstudio_db:/var/lib/rstudio-server containers/rocker_rstudio_4.1.0.sif rserver --www-address=127.0.0.1 --www-port=8787"
-```
-
-### Copy node and paste as Hostname in `~/.ssh/config`:
+## 5. Open a new terminal and create the tunnel
 
 ```bash
-Host codon_rserver_in
-    Hostname hl-codon-33-01
-    User brettell
-#    ProxyJump ligate.ebi.ac.uk:2244
-    IdentityFile ~/.ssh/ebi_rsa
-    ProxyCommand ssh codon nc %h %p
-    DynamicForward 8877
-    ServerAliveInterval 10
+ssh -L 8787:hl-codon-44-04:8787 proxy-codon
 ```
 
-Where:
+## 6. Open RStudio Server
 
-    - %h will be substituted by the host name to connect
-    - %p will be substituted by the port
-
-
-### Open new window and run
-
-```bash
-ssh -v -NL 8787:localhost:8787 codon_rserver_in
-# or
-ssh -v -NL :8787:127.0.0.1:8787 codon nc brettell@hl-codon-33-01
-```
+http://localhost:8787/
 
 Question on port issue: https://stackoverflow.com/questions/18705453/ssh-l-connection-successful-but-localhost-port-forwarding-not-working-channel
