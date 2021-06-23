@@ -57,10 +57,28 @@ bsub -Is """
 singularity exec --bind /hps/software/users/birney/ian/rstudio_db:/var/lib/rstudio-server \
                  --bind /hps/software/users/birney/ian/tmp:/tmp \
                  --bind /hps/software/users/birney/ian/run:/run \
+                 --bind /hps/software/users/birney/ian:/ \
                  containers/rocker_rstudio_4.1.0.sif rserver \
                      --www-port=8787 \
-                     --server-working-dir=/hps/software/users/birney/ian
+                     --server-working-dir=hps/software/users/birney/ian
 """
+
+bsub -Is """
+singularity shell --bind /hps/software/users/birney/ian/rstudio_db:/var/lib/rstudio-server \
+                 --bind /hps/software/users/birney/ian/tmp:/tmp \
+                 --bind /hps/software/users/birney/ian/run:/run \
+                 containers/rocker_rstudio_4.1.0.sif
+"""
+
+# Then run rserver, setting path of config file containing library path
+rserver \
+    --rsession-config-file /hps/software/users/birney/ian/repos/pilot_paper/envs/rstudio_server/rsession.conf
+```
+
+Where `/hps/software/users/birney/ian/repos/pilot_paper/envs/rstudio_server/rsession.conf` contains, e.g.:
+
+```
+r-libs-user=/hps/software/users/birney/ian/software/pilot_paper/R
 ```
 
 ## 4. Take note of which node jupyter is running on
@@ -79,9 +97,5 @@ http://localhost:8787/
 
 Current error:
 
-```
-23 Jun 2021 06:29:23 [rsession-brettell] ERROR system error 2 (No such file or directory) [path: /var/run/rstudio-server/rstudio-rsession/brettell-d.pid]; OCCURRED AT rstudio::core::Error rstudio::core::FilePath::openForWrite(std::shared_ptr<std::basic_ostream<char> >&, bool) const src/cpp/shared_core/FilePath.cpp:1485; LOGGED FROM: rstudio::core::Error rstudio::core::{anonymous}::openFileForWritingWithRetry(const rstudio::core::FilePath&, bool, int, std::shared_ptr<std::basic_ostream<char> >*) src/cpp/core/FileSerializer.cpp:73
-23 Jun 2021 06:29:23 [rsession-brettell] ERROR system error 2 (No such file or directory) [path: /var/run/rstudio-server/rstudio-rsession/brettell-d.pid]; OCCURRED AT rstudio::core::Error rstudio::core::FilePath::openForWrite(std::shared_ptr<std::basic_ostream<char> >&, bool) const src/cpp/shared_core/FilePath.cpp:1485; LOGGED FROM: int main(int, char* const*) src/cpp/session/SessionMain.cpp:2048
-```
 
 Question on port issue: https://stackoverflow.com/questions/18705453/ssh-l-connection-successful-but-localhost-port-forwarding-not-working-channel
