@@ -71,4 +71,11 @@ ssh -L 8787:hl-codon-44-04:8787 proxy-codon
 
 http://localhost:8787/
 
+Current error:
+
+```
+23 Jun 2021 06:29:23 [rsession-brettell] ERROR system error 2 (No such file or directory) [path: /var/run/rstudio-server/rstudio-rsession/brettell-d.pid]; OCCURRED AT rstudio::core::Error rstudio::core::FilePath::openForWrite(std::shared_ptr<std::basic_ostream<char> >&, bool) const src/cpp/shared_core/FilePath.cpp:1485; LOGGED FROM: rstudio::core::Error rstudio::core::{anonymous}::openFileForWritingWithRetry(const rstudio::core::FilePath&, bool, int, std::shared_ptr<std::basic_ostream<char> >*) src/cpp/core/FileSerializer.cpp:73
+23 Jun 2021 06:29:23 [rsession-brettell] ERROR system error 2 (No such file or directory) [path: /var/run/rstudio-server/rstudio-rsession/brettell-d.pid]; OCCURRED AT rstudio::core::Error rstudio::core::FilePath::openForWrite(std::shared_ptr<std::basic_ostream<char> >&, bool) const src/cpp/shared_core/FilePath.cpp:1485; LOGGED FROM: int main(int, char* const*) src/cpp/session/SessionMain.cpp:2048
+```
+
 Question on port issue: https://stackoverflow.com/questions/18705453/ssh-l-connection-successful-but-localhost-port-forwarding-not-working-channel
