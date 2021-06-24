@@ -12,6 +12,9 @@ output:
     pandoc_args: --lua-filter=color-text.lua
     highlight: pygments  
 ```
+
+Check out `ymlthis` for a helper tool: https://ymlthis.r-lib.org/
+
 ## Notebook
 ```yaml
 output: html_notebook
