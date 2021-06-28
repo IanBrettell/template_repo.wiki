@@ -94,8 +94,3 @@ ssh -L 8787:hl-codon-44-04:8787 proxy-codon
 ## 6. Open RStudio Server
 
 http://localhost:8787/
-
-Current error:
-
-
-Question on port issue: https://stackoverflow.com/questions/18705453/ssh-l-connection-successful-but-localhost-port-forwarding-not-working-channel
