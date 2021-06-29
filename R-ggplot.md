@@ -149,3 +149,9 @@ violin_plot %>%
 plot +
     theme(panel.grid = element_blank())
 ```
+
+## Turbo
+
+```r
+source("https://gist.githubusercontent.com/jlmelville/be981e2f36485d8ef9616aef60fd52ab/raw/466a6564a86066a9600860cf8058fab5d23e1da5/turbo_colormap.R")
+```
