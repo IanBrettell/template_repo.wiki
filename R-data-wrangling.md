@@ -35,6 +35,9 @@ test %>%
     dplyr::rename_with(~str_split(.x, pattern = "_", simplify = T) %>% 
                        subset(select = 1),
                        .cols = matches("_"))
+# Or, if looking to run on multiple data frames, some of which have `Total Vertabrae` and others have `Total`...
+test %>%
+    dplyr::rename_with(dplyr::recode, `Total Vertebrae` = "Total") 
 ```
 
 ## Dates
