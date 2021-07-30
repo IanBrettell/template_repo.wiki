@@ -63,6 +63,18 @@ params:
     output_dir = lambda wildcards, output: os.path.dirname(str(output))
 ```
 
+# Create a string from list of files, adding prefix (e.g. for Picard inputs)
+
+```python
+params:
+    in_files = lambda wildcards, input: " I=".join(input)
+shell:
+    """
+    picard MergeSamFiles \
+        INPUT={params.in_files} \
+        OUTPUT={output}
+    """
+
 # Clean snakemake directory on successful run
 
 DON'T DO THIS! Just add .snakemake to .gitignore to avoid it clogging up the git log.
