@@ -74,6 +74,8 @@ shell:
         INPUT={params.in_files} \
         OUTPUT={output}
     """
+```
+
 
 # Clean snakemake directory on successful run
 
