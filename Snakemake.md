@@ -11,6 +11,17 @@ CalledProcessError in line 123 of /hps/software/users/birney/ian/repos/somites/w
 Command 'source /hps/software/users/birney/ian/miniconda3/envs/snakemake_6.4.1/bin/activate '/hps/software/users/birney/ian/repos/somites/.snakemake/conda/997d854f9e6599c1977b14c8c5c1fcaf'; set -euo pipefail;  /hps/software/users/birney/ian/miniconda3/envs/snakemake_6.4.1/bin/python3.9 /hps/software/users/birney/ian/repos/somites/.snakemake/scripts/tmpzjap6q0s.wrapper.py' returned non-zero exit status 1.
 ```
 
+## Log files
+
+```bash
+# Picard
+picard {tool_and_params} &> {log}
+# Samtools
+samtools index {input} {output} {log}
+# GATK
+gatk {tool} {input} {output} {log}
+```
+
 ## Installing non-conda R packages in conda env
 
 https://stackoverflow.com/questions/64617670/best-way-for-installing-non-conda-dependencies-in-snakemake-conda-environments
