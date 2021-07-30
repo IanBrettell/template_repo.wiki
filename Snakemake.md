@@ -19,8 +19,9 @@ picard {tool_and_params} &> {log}
 # Samtools
 samtools index {input} {output} {log}
 # GATK
-gatk {tool} {input} {output} {log}
+gatk {tool} {input} {output} {log} # no append, both stdout and stderror
 ```
+For other output formats, see the code for `log_fmt_shell` here: https://snakemake.readthedocs.io/en/stable/_modules/snakemake/script.html#Snakemake.log_fmt_shell.
 
 ## Installing non-conda R packages in conda env
 
