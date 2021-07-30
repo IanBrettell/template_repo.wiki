@@ -19,7 +19,7 @@ picard {tool_and_params} &> {log}
 # Samtools
 samtools index {input} {output} {log}
 # GATK
-gatk {tool} {input} {output} {log} # no append, both stdout and stderror
+gatk {tool} {input} {output} > {log} 2>&1 # no append, both stdout and stderror
 ```
 For other output formats, see the code for `log_fmt_shell` here: https://snakemake.readthedocs.io/en/stable/_modules/snakemake/script.html#Snakemake.log_fmt_shell.
 
