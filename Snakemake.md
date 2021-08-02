@@ -11,7 +11,7 @@ CalledProcessError in line 123 of /hps/software/users/birney/ian/repos/somites/w
 Command 'source /hps/software/users/birney/ian/miniconda3/envs/snakemake_6.4.1/bin/activate '/hps/software/users/birney/ian/repos/somites/.snakemake/conda/997d854f9e6599c1977b14c8c5c1fcaf'; set -euo pipefail;  /hps/software/users/birney/ian/miniconda3/envs/snakemake_6.4.1/bin/python3.9 /hps/software/users/birney/ian/repos/somites/.snakemake/scripts/tmpzjap6q0s.wrapper.py' returned non-zero exit status 1.
 ```
 
-## Log files
+## Log files
 
 ```bash
 # Picard
@@ -22,6 +22,24 @@ samtools index {input} {output} {log}
 gatk {tool} {input} {output} > {log} 2>&1 # no append, both stdout and stderror
 ```
 For other output formats, see the code for `log_fmt_shell` here: https://snakemake.readthedocs.io/en/stable/_modules/snakemake/script.html#Snakemake.log_fmt_shell.
+
+### Using `log` and `script` together
+
+R:
+```r
+log <- file(snakemake@log[[1]], open="wt")
+sink(log)
+[rest of script]
+```
+
+Python:
+```python
+import sys
+
+with open(snakemake.log[0], "w") as f:
+    sys.stderr = sys.stdout = f
+    [rest of the script]
+```
 
 ## Installing non-conda R packages in conda env
 
