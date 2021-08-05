@@ -61,6 +61,14 @@ JULIA_DEPOT_PATH=/home/software/julia_lib julia
 DEPOT_PATH
 ```
 
+5. Run Pluto
+
+```julia
+]  add Pluto
+using Pluto
+Pluto.run(;host="0.0.0.0", port=1234)
+```
+
 #### Codon
 
 ```singularity
