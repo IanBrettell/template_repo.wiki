@@ -89,7 +89,11 @@ singularity build --remote containers/julia_1.6.1.sif {DEFINITION_FILE}
 ## Docker container
 
 ```bash
-docker run -dit -p 8090:8090 -v ~/Documents/Repositories/Mafs/:/mount julia:1.6.0
+# Start container
+docker run -dit -p 8090:8090 -v /Users/brettell:/mount julia:1.6.2
+# Set library path
+JULIA_DEPOT_PATH=/mount/software/julia_lib julia
+# Start Pluto
 using Pluto
 Pluto.run(;host="0.0.0.0", port=8090)
 ```
