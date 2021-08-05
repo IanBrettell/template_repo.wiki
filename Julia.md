@@ -33,7 +33,7 @@ Registry: nvcr.io
     export JULIA_DEPOT_PATH=/nfs/research1/birney/users/brettell/julia
 ```
 
-### Docker on local
+### Docker on local
 
 Set library for all packages. 
 
