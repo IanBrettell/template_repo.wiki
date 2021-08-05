@@ -33,6 +33,34 @@ Registry: nvcr.io
     export JULIA_DEPOT_PATH=/nfs/research1/birney/users/brettell/julia
 ```
 
+### Docker on local
+
+Set library for all packages. 
+
+1. Pull julia image with docker
+
+```bash
+docker pull julia:1.6.2 
+```
+
+2. Run container, binding local volume
+
+e.g. `/Users/brettell` to `/home`
+
+3. Set package library location and start julia
+
+Guidance here: https://stackoverflow.com/questions/36398629/change-package-directory-in-julia/36400065#36400065
+
+```bash
+JULIA_DEPOT_PATH=/home/software/julia_lib julia
+```
+
+4. Check that the library location has been properly set:
+
+```julia
+DEPOT_PATH
+```
+
 #### Codon
 
 ```singularity
