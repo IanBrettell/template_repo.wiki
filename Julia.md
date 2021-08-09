@@ -69,6 +69,13 @@ using Pluto
 Pluto.run(;host="0.0.0.0", port=1234)
 ```
 
+Change depot path within julia:
+
+```julia
+empty!(DEPOT_PATH)
+push!(DEPOT_PATH, "/hps/software/users/birney/ian/software/julia_depot")
+```
+
 #### Codon
 
 ```singularity
