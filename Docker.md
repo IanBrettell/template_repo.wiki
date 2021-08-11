@@ -25,3 +25,9 @@ docker rm $(docker ps -q -f status=exited)
 # Clean dangling images
 docker rmi $(docker images -f "dangling=true" -q)
 ```
+
+## Convert Dockerfile to Singularity recipe
+
+```bash
+spython recipe code/snakemake/20210625/workflow/envs/r_4.1.0/Dockerfile code/snakemake/20210625/workflow/envs/r_4.1.0/r_4.1.0.def
+```
