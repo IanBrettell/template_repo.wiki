@@ -1,3 +1,7 @@
+# Custom theme
+
+Example here: https://bookdown.org/content/4857/adventures-in-covariance.html#varying-slopes-by-construction
+
 ## Custom colour palettes
 
 ### Create vector of colours
