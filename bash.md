@@ -69,8 +69,14 @@ mkdir -p foo
 awk "NR==1,NR==1000" $file
 ```
 
-# Set size of all subdirectories
+# See size of all subdirectories
 
 ```bash
 du -sh {dir}
+
+# Get total in parent directory
+du -hc -d 0
+# Where:
+# -h human-readable
+# -d max-depth
 ```
