@@ -2,4 +2,11 @@
 
 You can only edit files from the login nodes in the software directory, so that's where the repos go...
 
+## Copying from FTP to Codon
+
+```bash
+# Create an interactive job where you can see the FTP sites
+bsub -q datamover_debug -Is bash
+# Copy from FTP to Codon
+bsub -o /dev/null -q datamover "cp -r /nfs/ftp/private/indigene_ftp/upload/behaviour/transfer/20191111_panel_1/all_to_analyse/ ian_panel/"
 ```
