@@ -14,3 +14,7 @@ bsub -q datamover_debug -Is bash
 # Copy from FTP to Codon
 bsub -o /dev/null -q datamover "cp -r /nfs/ftp/private/indigene_ftp/upload/behaviour/transfer/20191111_panel_1/all_to_analyse/ ian_panel/"
 ```
+
+## Memory limits
+
+* Keep to 20TB on `/nfs/research/birney/users/ian/`
