@@ -151,5 +151,6 @@ From here: [https://rviews.rstudio.com/2017/03/29/r-and-singularity/](https://rv
 
 * **R**: <https://github.com/brettellebi/human_traits_fst/blob/master/envs/r-base_4.0.5.def>
 * **Rocker (with extra packages)**: <https://github.com/brettellebi/human_traits_fst/blob/master/code/snakemake/20210625/workflow/envs/r_4.1.0/r_4.1.0.def>
+* **Rocker with karyoploteR**: <https://github.com/brettellebi/mikk_genome/blob/master/code/snakemake/nucleotide_diversity/workflow/envs/R_4.1.0.def>
 * **bcftools**: <https://github.com/brettellebi/mikk_genome/blob/master/envs/bcftools_1.9.def>
 * **Picard**: <https://github.com/brettellebi/human_traits_fst/blob/master/envs/picard_2.25.2.def>
