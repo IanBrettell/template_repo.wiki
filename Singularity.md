@@ -150,5 +150,6 @@ From here: [https://rviews.rstudio.com/2017/03/29/r-and-singularity/](https://rv
 # Recipes
 
 * **R**: <https://github.com/brettellebi/human_traits_fst/blob/master/envs/r-base_4.0.5.def>
+* **Rocker (with extra packages)**: <https://github.com/brettellebi/human_traits_fst/blob/master/envs/r-base_4.0.5.def>
 * **bcftools**: <https://github.com/brettellebi/mikk_genome/blob/master/envs/bcftools_1.9.def>
 * **Picard**: <https://github.com/brettellebi/human_traits_fst/blob/master/envs/picard_2.25.2.def>
