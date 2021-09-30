@@ -80,3 +80,7 @@ out = biomaRt::getBM(target_atts,
                      values = df$transcripts,
                      mart = olat_mart)
 ```
+
+# GRanges
+
+Docs here: [https://bioconductor.org/packages/release/bioc/vignettes/GenomicRanges/inst/doc/GenomicRangesIntroduction.html](https://bioconductor.org/packages/release/bioc/vignettes/GenomicRanges/inst/doc/GenomicRangesIntroduction.html)
