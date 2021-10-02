@@ -84,3 +84,14 @@ out = biomaRt::getBM(target_atts,
 # GRanges
 
 Docs here: [https://bioconductor.org/packages/release/bioc/vignettes/GenomicRanges/inst/doc/GenomicRangesIntroduction.html](https://bioconductor.org/packages/release/bioc/vignettes/GenomicRanges/inst/doc/GenomicRangesIntroduction.html)
+
+## Convert quickly to GRanges if DF has three columns (chr, start, end)
+
+```r
+med_genome = regioneR::toGRanges(med_chr_lens)
+```
+
+## Find non-overlapping regions
+
+```r
+```
