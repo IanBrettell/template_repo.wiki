@@ -2,6 +2,7 @@
 
 * [https://github.com/brettellebi/mikk_genome/tree/master/code/snakemake/introgression](https://github.com/brettellebi/mikk_genome/tree/master/code/snakemake/introgression)
 * [https://github.com/brettellebi/human_traits_fst/tree/master/code/snakemake/20210625](https://github.com/brettellebi/human_traits_fst/tree/master/code/snakemake/20210625)
+* [https://github.com/brettellebi/mikk_genome/tree/master/code/snakemake/nucleotide_diversity](https://github.com/brettellebi/mikk_genome/tree/master/code/snakemake/nucleotide_diversity)
 
 ## Wrappers
 
