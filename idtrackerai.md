@@ -1,4 +1,10 @@
 # Install GUI-only version on Linux
+
+## On Parallels Desktop 16 running on MacOS
+
+1. Create Ubuntu desktop
+1. test
+
 ```bash
 conda create -n idtrackerai python=3.6
 conda activate idtrackerai
