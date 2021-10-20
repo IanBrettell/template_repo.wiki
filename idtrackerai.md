@@ -2,43 +2,16 @@
 
 ## On Parallels Desktop 16 running on MacOS
 
-1. Create Ubuntu desktop
-2. Enter terminal and update system packages
 ```bash
-sudo apt update
-sudo apt upgrade
-```
-3. Download `Miniconda`
-```bash
-wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-aarch64.sh
-```
-4. Check the integrity of the downloaded file
-```bash
-sha256sum Miniconda3-latest-Linux-aarch64.sh
-```
-5. Install `Miniconda`
-```bash
-bash Miniconda3-latest-Linux-aarch64.sh
-```
-6. Install `idtrackerai`
-
-```bash
-# New
-conda create -c conda-forge -n idtrackerai python=3.6
-conda activate idtrackerai†
-```
-
-
-```bash
-# Old
 conda create -n idtrackerai python=3.6
 conda activate idtrackerai
 pip install idtrackerai[gui]
 # Throws up the following error if the next line isn't run
 # qt.qpa.plugin: Could not load the Qt platform plugin "xcb" in "" even though it was found.
-install libxcb-xinerama0
+sudo apt install libxcb-xinerama0
 idtrackerai
 ```
+
 # Install on Google Colab
 ```bash
 # Mount drive
