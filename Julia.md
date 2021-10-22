@@ -1,3 +1,33 @@
+# On Codon
+
+```bash
+ssh proxy-codon
+bsub -M 20000 -n 4 -Is bash
+module load singularity-3.7.0-gcc-9.3.0-dp5ffrp
+singularity shell docker://julia:1.7.0
+# Start Julia
+julia
+```
+
+Then within Julia:
+
+```julia
+# Replace Depot path
+empty!(DEPOT_PATH)
+push!(DEPOT_PATH, "/hps/software/users/birney/ian/software/julia_depot")
+# Run Pluto
+using Pluto
+Pluto.run(;host="0.0.0.0", port=1234)
+```
+
+Then in a new terminal:
+
+```bash
+ssh -L 1234:hl-codon-49-01:1234 proxy-codon
+```
+
+Then navigate to the address provided in the first terminal!
+
 # Setup
 
 ## NVIDIA container
