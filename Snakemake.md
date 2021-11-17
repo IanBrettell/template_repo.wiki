@@ -45,6 +45,10 @@ with open(snakemake.log[0], "w") as f:
     [rest of the script]
 ```
 
+## Conda env in a singularity container
+
+https://github.com/snakemake/snakemake/issues/590#issuecomment-706737302
+
 ## Installing non-conda R packages in conda env
 
 https://stackoverflow.com/questions/64617670/best-way-for-installing-non-conda-dependencies-in-snakemake-conda-environments
