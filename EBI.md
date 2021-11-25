@@ -31,7 +31,7 @@ bqueues
 ## GPU
 
 ```
-bsub -M 20000 -q gpu -Is bash
+bsub -q gpu -gpu "num=1:gmem=1000" -Is bash
 ```
 
 ## GUI
