@@ -27,3 +27,22 @@ busers
 # shows all queues
 bqueues
 ```
+
+## GPU
+
+```
+bsub -M 20000 -q gpu -Is bash
+```
+
+## GUI
+
+```
+bsub -M 20000 -q gui -Is bash
+```
+
+## Big memory jobs
+
+```
+bsub -M 20000 -q bigmem -Is bash
+```
+```
