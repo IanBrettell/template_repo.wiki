@@ -18,6 +18,7 @@ bsub -o /dev/null -q datamover "cp -r /nfs/ftp/private/indigene_ftp/upload/behav
 ## Memory limits
 
 * Keep to 20TB on `/nfs/research/birney/users/ian/`
+* Keep to 20GB on `/hps/software/users/birney/ian/`
 
 ## Useful Codon commands
 
