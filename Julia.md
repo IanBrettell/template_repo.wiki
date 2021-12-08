@@ -14,7 +14,7 @@ Then within Julia:
 ```julia
 # Replace Depot path
 empty!(DEPOT_PATH)
-push!(DEPOT_PATH, "/hps/software/users/birney/ian/software/julia_depot")
+push!(DEPOT_PATH, "/hps/nobackup/birney/users/ian/software/julia_depot")
 # Run Pluto
 using Pluto
 Pluto.run(;host="0.0.0.0", port=1234)
