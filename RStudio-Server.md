@@ -72,7 +72,8 @@ singularity shell --bind /hps/software/users/birney/ian/rstudio_db:/var/lib/rstu
 
 # Then run rserver, setting path of config file containing library path
 rserver \
-    --rsession-config-file /hps/software/users/birney/ian/repos/pilot_paper/envs/rstudio_server/rsession.conf
+    --rsession-config-file /hps/software/users/birney/ian/repos/pilot_paper/envs/rstudio_server/rsession.conf \
+    --server-user brettell
 ```
 
 Where `/hps/software/users/birney/ian/repos/pilot_paper/envs/rstudio_server/rsession.conf` contains, e.g.:
