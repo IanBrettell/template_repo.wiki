@@ -6,7 +6,7 @@ bsub -M 20000 -n 4 -Is bash
 module load singularity-3.7.0-gcc-9.3.0-dp5ffrp
 singularity shell docker://julia:1.7.0
 # Start Julia
-julia
+julia --threads 4
 ```
 
 Then within Julia:
