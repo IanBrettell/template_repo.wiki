@@ -3,12 +3,18 @@
 ## On Parallels Desktop 16 running on MacOS
 
 ```bash
+# Install Miniconda
+wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
+chmod +x Miniconda3-latest-Linux-x86_64.sh
+bash Miniconda3-latest-Linux-x86_64.sh
+# Install idtrackerai
 conda create -n idtrackerai python=3.6
 conda activate idtrackerai
 pip install idtrackerai[gui]
 # Throws up the following error if the next line isn't run
 # qt.qpa.plugin: Could not load the Qt platform plugin "xcb" in "" even though it was found.
 sudo apt install libxcb-xinerama0
+# Run idtrackerai
 idtrackerai
 ```
 
