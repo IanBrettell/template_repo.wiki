@@ -38,7 +38,7 @@ sink(log, type = "message")
 
 Python:
 
-```
+```python
 import sys,os
 import logging, traceback
 logging.basicConfig(filename=snakemake.log[0],
