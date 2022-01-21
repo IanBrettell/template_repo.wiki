@@ -87,6 +87,13 @@ output:
         join(config["output_dir"], "h5s/{sample}.h5")
 ```
 
+## Into `params`
+
+```python
+params:
+        samples_file = lambda wildcards: config["samples_file"]
+```
+
 ## Into shell
 
 ```python
