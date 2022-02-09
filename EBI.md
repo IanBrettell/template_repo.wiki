@@ -20,6 +20,17 @@ bsub -o /dev/null -q datamover "cp -r /nfs/ftp/private/indigene_ftp/upload/behav
 * Keep to 20TB on `/nfs/research/birney/users/ian/`
 * Keep to 20GB on `/hps/software/users/birney/ian/`
 
+### Locations
+
+```bash
+# Repositories
+/hps/software/users/birney/ian/repos/
+# Software
+/hps/nobackup/birney/users/ian/software/
+# Long-term data storage
+/nfs/research/birney/users/ian/
+```
+
 ## Useful Codon commands
 
 ```bash
