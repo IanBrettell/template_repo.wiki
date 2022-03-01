@@ -1,3 +1,9 @@
+## Get string recognised as variable
+
+```r
+eval(as.name(STRING))
+```
+
 ## Refer to data inside tidyverse pipe
 
 Use `.`
