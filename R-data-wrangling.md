@@ -1,3 +1,12 @@
+## Use dynamic variable with `dplyr::summarise()`
+
+```r
+cor_out = out %>% 
+  # add R^2
+  dplyr::summarise(R2 = cor(PROP_KAGA, .data[[TARGET_PHENO]])) %>% 
+  dplyr::pull(R2)
+```
+
 ## Get string recognised as variable
 
 ```r
