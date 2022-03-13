@@ -5,6 +5,12 @@
 * [https://github.com/brettellebi/mikk_genome/tree/master/code/snakemake/nucleotide_diversity](https://github.com/brettellebi/mikk_genome/tree/master/code/snakemake/nucleotide_diversity)
 * [https://github.com/brettellebi/somites](https://github.com/brettellebi/somites)
 
+## Adaptive memory by rule
+
+```python
+mem_mb = lambda wildcards, attempt: attempt * 600
+```
+
 ## Wrappers
 
 Don't use, because when running on many samples, they throw the following error:
