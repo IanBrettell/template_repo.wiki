@@ -65,6 +65,13 @@ def handle_exception(exc_type, exc_value, exc_traceback):
 sys.excepthook = handle_exception
 ```
 
+### In a `run:` block
+
+```python
+    with open(log[0], "w") as f:
+        sys.stderr = sys.stdout = f
+```
+
 Actually this doesn't work:
 ```python
 import sys
