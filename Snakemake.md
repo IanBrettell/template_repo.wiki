@@ -68,6 +68,7 @@ sys.excepthook = handle_exception
 ### In a `run:` block
 
 ```python
+run:
     with open(log[0], "w") as f:
         sys.stderr = sys.stdout = f
 ```
