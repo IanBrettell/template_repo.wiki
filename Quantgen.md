@@ -1,5 +1,7 @@
 ## Broad-sense heritability
 
+Author: Fanny Defranoux
+
 ```python
 def var_broad_sense(df, var, between):
     import pingouin as pg
