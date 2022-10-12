@@ -1,3 +1,11 @@
+# On local
+
+Add julia to path:
+
+```bash
+sudo ln -s /Applications/Julia-1.8.app/Contents/Resources/julia/bin/julia /usr/local/bin/julia
+```
+
 # On Codon
 
 ```bash
